@@ -1056,6 +1056,97 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .voice-coach-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);margin-bottom:10px;transition:all .15s;}
 .voice-coach-btn.active{border-color:var(--purple);background:#9b7fe81a;color:var(--purple);}
 </style>
+<style id="plan-style">
+/* ═══ 부위별 플랜 (v48) ═══ */
+.plw{max-width:860px;margin:0 auto;--rehab:#4caf7d;--bp:#e8533a;--stretch:#9b7fe8;--cardio:#4a9eff;--main:#f0a500;--c:var(--bp);padding-bottom:80px}
+.plw.rehab{--c:var(--rehab)}
+.wmode{display:flex;background:var(--surface2);border-radius:12px;padding:3px;margin-bottom:14px}
+.wmode button{flex:1;border:none;background:none;color:var(--muted);font-size:13px;font-weight:700;padding:9px 0;border-radius:10px;cursor:pointer;font-family:inherit}
+.wmode button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px #0006}
+.plw .pl-h1{font-size:20px;font-weight:800;margin-bottom:4px}
+.plw .pl-sub{font-size:13px;color:var(--muted);margin-bottom:6px}
+.plw .pl-step{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin:16px 0 8px}
+.plw .pl-goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plw .pl-goal{border:2px solid var(--border);background:var(--surface);border-radius:16px;padding:16px 10px;text-align:center;cursor:pointer}
+.plw .pl-goal .ic{font-size:34px}.plw .pl-goal b{display:block;font-size:16px;margin-top:6px}.plw .pl-goal span{font-size:11px;color:var(--muted)}
+.plw .pl-goal.on[data-g=rehab]{border-color:var(--rehab);background:#4caf7d14}
+.plw .pl-goal.on[data-g=bp]{border-color:var(--bp);background:#e8533a14}
+.plw .pl-parts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.plw .pl-part{background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:8px 2px 6px;text-align:center;cursor:pointer;position:relative}
+.plw .pl-part svg{width:100%;height:78px;display:block}
+.plw .pl-part b{font-size:12px;display:block;margin-top:2px}
+.plw .pl-part.on{border-color:var(--c)}
+.plw .pl-part .today{position:absolute;top:4px;left:4px;font-size:9px;font-weight:800;background:var(--c);color:#111;border-radius:5px;padding:1px 5px}
+.plw .pl-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.plw .pl-back{background:var(--surface2);border:none;color:var(--text);width:36px;height:36px;border-radius:10px;font-size:18px;cursor:pointer}
+.plw .pl-top h2{font-size:18px;margin:0}.plw .pl-top small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.plw .pl-top svg{width:44px;height:58px;margin-left:auto}
+.plw .pl-stages{display:flex;gap:6px;margin-bottom:10px}
+.plw .pl-stg{flex:1;padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;text-align:center;line-height:1.3}
+.plw .pl-stg small{display:block;font-weight:400;font-size:10px}
+.plw .pl-stg.on{border-color:var(--rehab);color:var(--rehab);background:#4caf7d14}
+.plw .pl-gl{font-size:12px;color:var(--muted);margin-bottom:10px}
+.plw .pl-warn{font-size:12px;background:#f0a50012;border:1px solid #f0a50040;color:#f0c050;border-radius:10px;padding:8px 10px;margin-bottom:12px;line-height:1.5}
+.plw .pl-tbar{display:flex;height:30px;border-radius:9px;overflow:hidden;margin-bottom:4px;font-size:11px;font-weight:700}
+.plw .pl-tbar div{display:flex;align-items:center;justify-content:center;color:#111;white-space:nowrap}
+.plw .pl-tleg{font-size:11px;color:var(--muted);text-align:right;margin-bottom:14px}
+.plw .pl-blk{margin-bottom:16px}
+.plw .pl-bh{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;font-weight:800}
+.plw .pl-bh .dot{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#111;font-weight:900}
+.plw .pl-bh small{margin-left:auto;font-size:11px;color:var(--muted);font-weight:500}
+.plw .pl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.plw .pl-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;position:relative;cursor:pointer}
+.plw .pl-card .im{aspect-ratio:17/10;background:#262626;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.plw .pl-card .im img{width:100%;height:100%;object-fit:cover}
+.plw .pl-card .im svg{width:100%;height:100%}
+.plw .pl-card .tx{padding:7px 9px 9px}
+.plw .pl-card .nm{font-size:12.5px;font-weight:700;line-height:1.3}
+.plw .pl-card .rx{font-size:15px;font-weight:800;margin-top:2px}
+.plw .pl-card .tp{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.plw .pl-card .ck{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:#000a;border:2px solid #fff5;display:flex;align-items:center;justify-content:center;font-size:13px}
+.plw .pl-card.done{opacity:.45}.plw .pl-card.done .ck{background:var(--c);border-color:var(--c)}
+.plw .pl-card .badge{position:absolute;top:6px;left:6px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;background:#000b;color:var(--cardio)}
+.plw .pl-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.plw .pl-week div{background:var(--surface);border:1px solid var(--border);border-radius:9px;text-align:center;padding:6px 0;font-size:10px;color:var(--muted);line-height:1.5}
+.plw .pl-week div b{display:block;color:var(--text);font-size:11px}
+.plw .pl-week div.me{border-color:var(--c);color:var(--c)}
+.plw .pl-memo{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px;font-size:13px;font-family:inherit;min-height:54px;margin-top:4px;resize:vertical}
+.plw .pl-bar{position:fixed;left:0;right:0;bottom:0;background:#0f0f0fee;backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:10px 14px 14px;z-index:50}
+.plw .pl-bar .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.plw .pl-bar .pb{flex:1;height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.plw .pl-bar .pb i{display:block;height:100%;width:0;background:var(--c);transition:.3s}
+.plw .pl-bar span{font-size:13px;font-weight:800;min-width:40px;text-align:right}
+.plw .pl-bar button{border:none;background:var(--c);color:#111;font-weight:800;font-size:13px;padding:9px 14px;border-radius:10px;cursor:pointer;font-family:inherit}
+#pl-zoom{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px;z-index:999}
+#pl-zoom .zi{width:100%;max-width:460px;background:#262626;border-radius:14px;overflow:hidden}
+#pl-zoom .zi img,#pl-zoom .zi svg{width:100%;display:block}
+#pl-zoom b{font-size:18px;margin-top:14px;color:#f0ede8}#pl-zoom p{color:#9a9a9a;font-size:14px;margin-top:6px;text-align:center}
+
+.plw .pl-today{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,#1a1a1a),#1a1a1a);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:16px;padding:14px;margin:4px 0 6px;cursor:pointer}
+.plw .pl-today .ti{width:54px;height:66px;flex:none;display:flex;align-items:center;justify-content:center;font-size:36px}
+.plw .pl-today .ti svg{width:54px;height:66px}
+.plw .pl-today small{font-size:11px;color:var(--muted);display:block}
+.plw .pl-today b{font-size:17px;display:block;margin:2px 0}
+.plw .pl-today span{font-size:12px;color:var(--c);font-weight:700}
+.plw .pl-today .go{margin-left:auto;background:var(--c);color:#111;font-weight:900;border-radius:10px;padding:9px 12px;font-size:13px;white-space:nowrap}
+.plw .ps-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.plw .ps-day{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:6px 0 5px;text-align:center;cursor:pointer;font-size:10px;color:var(--muted)}
+.plw .ps-day .di{height:44px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.plw .ps-day .di svg{height:44px;width:auto}
+.plw .ps-day b{display:block;color:var(--text);font-size:10.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plw .ps-day.sel{border-color:var(--c)}.plw .ps-day.now{background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.plw .ps-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:10px;background:var(--surface);border-radius:12px;border:1px solid var(--border)}
+.plw .ps-opt{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:20px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.plw .ps-opt.on{background:var(--c);color:#111;border-color:var(--c)}
+.plw .ps-row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.plw .ps-row .lb{flex:1;font-size:13px;font-weight:700}.plw .ps-row .lb small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.plw .ps-row input[type=date]{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 8px;font-family:inherit;font-size:13px;color-scheme:dark}
+.plw .ps-stp{display:flex;align-items:center;gap:6px}.plw .ps-stp button{width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:16px;cursor:pointer}
+.plw .ps-stp b{min-width:52px;text-align:center;font-size:15px}
+.plw .ps-phase{font-size:12px;border-radius:10px;padding:9px 11px;margin:-2px 0 8px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);line-height:1.5;font-weight:600}
+.plw .ps-save{width:100%;padding:14px;border:none;border-radius:12px;background:var(--c);color:#111;font-size:15px;font-weight:900;cursor:pointer;margin-top:14px;font-family:inherit}
+.ps-adv{width:100%;margin:22px 0 12px;padding:11px;border-radius:10px;border:1px dashed var(--border);background:none;color:var(--muted);font-size:12px;cursor:pointer;font-family:inherit}
+</style>
 </head>
 <body>
 <!-- Firebase 로드 실패 시 표시되는 배너 -->
@@ -1331,6 +1422,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 
   <!-- 운동 -->
   <div class="page" id="page-workout">
+    <div class="wmode"><button id="wm-plan" class="on" onclick="PL.mode('plan')">🎯 부위별 플랜</button><button id="wm-legacy" onclick="PL.mode('legacy')">📋 기존 루틴</button></div>
+    <div id="plan-root"></div>
+    <div id="pl-zoom" onclick="this.style.display='none'"><div class="zi" id="pl-zimg"></div><b id="pl-znm"></b><p id="pl-ztp"></p></div>
+    <div id="legacy-workout" style="display:none">
     <div id="missed-banner" style="display:none;background:#f0a5000d;border:1px solid #f0a50033;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;line-height:1.8;"></div>
     <div id="makeup-banner" style="display:none;background:#4a9eff0d;border:1px solid #4a9eff55;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:var(--blue);font-weight:500;"></div>
 
@@ -1403,6 +1498,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
       <textarea class="memo-inp" id="memo-inp" placeholder="메모 (통증 부위, 특이사항...)"></textarea>
       <button class="save-btn" id="save-btn" onclick="doSaveRecord()">💾 저장 (클라우드 자동 동기화)</button>
     </div>
+    </div><!-- /legacy-workout -->
   </div>
 
   <!-- 식단 -->
@@ -1553,8 +1649,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   <div class="page" id="page-settings">
     <div style="margin-bottom:16px;">
       <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:3px;">SETTINGS</div>
-      <div style="font-size:21px;font-weight:900;">⚙️ 나의 운동 설정</div>
+      <div style="font-size:21px;font-weight:900;">🗓️ 나의 플랜</div>
     </div>
+    <div id="plan-settings"></div>
+    <button class="ps-adv" onclick="PL.adv(this)">⚙️ 상세 설정 (신체정보 · 기준중량 · 기존 루틴) ▾</button>
+    <div id="legacy-settings" style="display:none">
 
     <!-- 스텝 인디케이터 -->
     <div style="display:flex;gap:0;margin-bottom:20px;border-radius:10px;overflow:hidden;border:1px solid var(--border);">
@@ -1840,6 +1939,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
         <div id="engine-ver-badge" style="margin-top:10px;font-size:10px;color:var(--muted);font-family:var(--mono);text-align:center;line-height:1.7;"></div>
       </div>
     </div>
+    </div><!-- /legacy-settings -->
 
   </div>
 </div>
@@ -9335,7 +9435,7 @@ function renderORMGrid(){
 // (meta 태그의 no-cache는 브라우저가 거의 무시한다)
 // 그래서 서버에 있는 파일을 직접 읽어 빌드 번호를 비교한다.
 // ══════════════════════════════════════════════════════════════════
-const APP_BUILD = '20260830-days';
+const APP_BUILD = '20261206-plan';
 // 화면이 뜨자마자 빌드를 보여준다 — 어느 기기가 옛 파일인지 3초 만에 알 수 있게
 (function(){
   const paint = function(){
@@ -12983,9 +13083,10 @@ function showPage(id){
     // 보충 운동 진행 중이면 selDay를 restDay로 유지
     if(makeupActive) selDay=makeupActive.restDay;
     renderWorkout();
+    if(window.PL) PL.mode(localStorage.getItem('fitlog_wmode')||'plan');
   }
   if(id==='diet')renderDiet();
-  if(id==='settings') initSettingsTab();
+  if(id==='settings'){ initSettingsTab(); if(window.PL) PL.settings(); }
 }
 let tTimer=null;
 // showToast: 하단 토스트 알림
@@ -14429,5 +14530,516 @@ function applyMyRoutineToday(){
 }
 // 앱 시작 시 저장된 내 루틴 불러오기
 document.addEventListener('DOMContentLoaded',()=>{ loadMyRoutines(); });</script>
+<script id="plan-module">
+(function(){
+/* ================= 픽토그램 (스트레칭·맨몸 동작) =================
+   관절 좌표 viewBox 0 0 100 80 · h머리 n목 p골반 e팔꿈치 w손 k무릎 f발 (1=앞쪽, 2=뒤쪽 팔다리)
+   hl: 자극 부위 표시, ex: 보조선(벽·밴드·자전거 등)                                  */
+const S=(h,n,p,e1,w1,e2,w2,k1,f1,k2,f2,hl,ex)=>({h,n,p,e1,w1,e2,w2,k1,f1,k2,f2,hl,ex});
+const ST=[[50,14],[50,22],[50,44]], LG=[[47,58],[46,73],[53,58],[54,73]];
+const POSE={
+ stand:      S(...ST,[44,33],[42,44],[56,33],[58,44],...LG,[50,30]),
+ neck_side:  S([56,15],[50,22],[50,44],[60,20],[55,8],[44,33],[43,44],...LG,[53,20]),
+ chin_tuck:  S([47,14],[50,22],[50,44],[50,33],[52,44],[51,33],[53,44],...LG,[49,20],[['ar',58,14,49,14]]),
+ shrug:      S(...ST,[43,31],[42,42],[57,31],[58,42],...LG,[50,24],[['ar',38,26,38,18],['ar',62,26,62,18]]),
+ arm_cross:  S(...ST,[60,29],[38,29],[57,33],[50,29],...LG,[42,25]),
+ wall_slide: S(...ST,[40,14],[36,4],[60,14],[64,4],...LG,[50,25]),
+ ext_rot:    S(...ST,[44,34],[33,30],[56,34],[67,30],...LG,[50,27],[['ar',36,38,30,34],['ar',64,38,70,34]]),
+ band_row:   S([48,14],[48,22],[48,44],[40,31],[52,30],[42,32],[54,31],[46,58],[44,73],[52,58],[54,73],[46,28],[['ln',53,30,94,30]]),
+ pendulum:   S([28,28],[35,31],[62,38],[36,45],[36,58],[30,38],[22,40],[60,55],[58,73],[66,55],[68,73],[37,38],[['ln',14,40,30,40],['ln',20,40,20,73],['circ',36,60,5]]),
+ side_bend:  S([58,15],[54,23],[50,44],[62,11],[70,4],[60,15],[68,7],...LG,[46,32]),
+ doorway:    S(...ST,[40,24],[38,12],[56,33],[58,44],...LG,[47,28],[['ln',35,4,35,74]]),
+ cat_cow:    S([20,42],[28,42],[66,42],[28,56],[28,70],[30,56],[30,70],[66,70],[84,70],[68,70],[86,70],[47,36],[['arc',30,40,64,40,30]]),
+ bird_dog:   S([22,40],[30,44],[64,44],[20,43],[8,41],[30,57],[30,70],[80,44],[95,42],[64,70],[82,70],[47,46]),
+ child:      S([26,64],[36,61],[62,58],[20,66],[8,70],[22,67],[10,71],[46,70],[70,71],[48,71],[72,72],[48,56]),
+ lying:      S([14,64],[22,66],[50,68],[30,70],[40,71],[32,71],[42,72],[70,68],[90,70],[71,69],[91,71],[36,64]),
+ knee_chest: S([14,62],[22,64],[50,66],[34,56],[42,50],[32,58],[42,52],[42,48],[56,54],[70,68],[90,70],[46,64]),
+ hamstring:  S([14,64],[22,66],[50,68],[32,56],[46,44],[33,58],[47,46],[60,46],[68,26],[70,68],[90,70],[62,42],[['ln',47,45,68,26]]),
+ figure4:    S([14,62],[22,64],[48,66],[34,56],[54,52],[34,58],[56,54],[50,46],[64,50],[62,48],[72,64],[50,60]),
+ bridge:     S([14,66],[22,66],[52,52],[32,70],[42,71],[33,71],[43,72],[66,46],[72,70],[68,47],[74,70],[52,52]),
+ dead_bug:   S([14,66],[22,66],[50,68],[24,52],[24,38],[14,60],[4,64],[50,50],[64,52],[66,62],[84,58],[36,64]),
+ plank:      S([18,46],[24,50],[56,54],[24,68],[34,68],[26,68],[36,68],[72,60],[88,66],[73,61],[89,67],[40,52]),
+ clamshell:  S([14,58],[22,62],[50,64],[16,70],[12,60],[24,70],[34,72],[60,50],[72,68],[62,68],[74,72],[54,60],[['ar',64,58,62,46]]),
+ quad_set:   S([30,22],[30,30],[34,56],[26,44],[22,58],[28,44],[24,58],[56,58],[78,58],[56,60],[78,60],[50,56],[['ar',56,52,56,46]]),
+ quad_stand: S(...ST,[55,40],[56,47],[42,32],[34,30],[49,60],[56,47],[53,58],[54,73],[49,52]),
+ hip_flexor: S([52,20],[52,28],[52,50],[46,40],[38,50],[48,40],[40,52],[36,54],[36,72],[62,72],[80,72],[55,52]),
+ calf_wall:  S([42,22],[46,28],[60,46],[32,32],[22,30],[34,33],[24,32],[44,58],[40,72],[70,60],[80,72],[76,66],[['ln',20,4,20,74]]),
+ mini_squat: S([46,20],[48,28],[54,48],[40,32],[32,34],[42,33],[34,35],[44,58],[48,73],[46,59],[50,73],[48,52]),
+ one_leg:    S(...ST,[40,28],[30,26],[60,28],[70,26],[42,52],[46,64],[53,58],[54,73],[54,70]),
+ heel_raise: S([50,11],[50,19],[50,41],[44,30],[42,41],[56,30],[58,41],[47,55],[47,70],[53,55],[53,70],[50,63],[['ar',62,66,62,56]]),
+ ankle_circ: S([40,14],[40,22],[42,44],[46,32],[56,42],[44,33],[54,44],[60,46],[66,66],[62,48],[80,58],[80,58],[['ln',36,46,62,46],['ln',38,46,38,73],['circ',84,58,6]]),
+ bike:       S([42,10],[45,18],[46,40],[56,26],[64,26],[57,27],[65,27],[62,44],[58,62],[56,52],[52,70],[56,50],[['ln',44,42,52,68],['ln',64,26,58,68],['ln',40,42,50,42],['circ',55,66,7]]),
+ walk:       S(...ST,[45,32],[50,42],[55,32],[48,42],[44,58],[38,73],[56,58],[60,73],[50,58]),
+ breathe:    S([14,64],[22,66],[50,68],[30,62],[38,60],[32,63],[40,61],[62,52],[70,68],[64,53],[72,69],[38,62],[['arc',30,60,48,60,8]]),
+};
+/* ===== 입체 인체 모형 렌더러 (머신 이미지 스타일: 회색 근육체 + 청록 자극부위) ===== */
+let _pid=0;
+function poseSVG(k,col){
+  const P=POSE[k]||POSE.stand, u='p'+(_pid++);
+  const seg=(a,b,r1,r2,fill,id)=>{ // 끝이 둥근 테이퍼 원기둥
+    const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+    const f=v=>v.toFixed(2);
+    return {id,mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],a,b,svg:`<g fill="${fill}" stroke="#151515" stroke-opacity=".35" stroke-width=".5">
+      <path d="M${f(a[0]+nx*r1)} ${f(a[1]+ny*r1)}L${f(b[0]+nx*r2)} ${f(b[1]+ny*r2)}A${r2} ${r2} 0 0 1 ${f(b[0]-nx*r2)} ${f(b[1]-ny*r2)}L${f(a[0]-nx*r1)} ${f(a[1]-ny*r1)}A${r1} ${r1} 0 0 1 ${f(a[0]+nx*r1)} ${f(a[1]+ny*r1)}Z"/></g>`};
+  };
+  const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  // 목: 머리 쪽으로 짧게
+  const neckTop=lerp(P.n,P.h,.45);
+  const parts=[
+    ['far', seg(P.p,P.k2,4.0,2.7,'','thigh2')], ['far', seg(P.k2,P.f2,2.6,1.6,'','shin2')],
+    ['far', seg(P.n,P.e2,2.7,2.0,'','uarm2')], ['far', seg(P.e2,P.w2,1.9,1.3,'','farm2')],
+    ['near',seg(P.n,P.p,6.0,4.8,'','torso')], ['near',seg(P.n,neckTop,2.3,2.1,'','neck')],
+    ['near',seg(P.p,P.k1,4.2,2.8,'','thigh1')], ['near',seg(P.k1,P.f1,2.7,1.7,'','shin1')],
+    ['near',seg(P.n,P.e1,2.8,2.1,'','uarm1')], ['near',seg(P.e1,P.w1,2.0,1.4,'','farm1')],
+  ];
+  // 자극 부위: hl 점에서 가장 가까운 부위(+ 거의 같은 거리면 하나 더)
+  const dist=(s,q)=>{const[a,b]=[s.a,s.b],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dy)/((dx*dx+dy*dy)||1)));return Math.hypot(a[0]+dx*t-q[0],a[1]+dy*t-q[1]);};
+  const ds=parts.map(([_,s])=>[s.id,dist(s,P.hl)]).sort((x,y)=>x[1]-y[1]);
+  const hot=new Set([ds[0][0]]); if(ds[1]&&ds[1][1]-ds[0][1]<1.2&&!/neck/.test(ds[1][0])) hot.add(ds[1][0]);
+  let body='';
+  parts.forEach(([layer,s])=>{
+    const fill=hot.has(s.id)?`url(#${u}t)`:layer==='far'?`url(#${u}f)`:`url(#${u}s)`;
+    body+=s.svg.replace('fill=""',`fill="${fill}"`);
+    if(layer==='far'&&s.id==='farm2') body+=`<circle cx="${P.w2[0]}" cy="${P.w2[1]}" r="1.6" fill="url(#${u}f)"/>`;
+    if(layer==='far'&&s.id==='shin2') body+=`<ellipse cx="${P.f2[0]}" cy="${P.f2[1]}" rx="2.4" ry="1.4" fill="url(#${u}f)"/>`;
+  });
+  body+=`<circle cx="${P.w1[0]}" cy="${P.w1[1]}" r="1.7" fill="url(#${u}s)"/><ellipse cx="${P.f1[0]}" cy="${P.f1[1]}" rx="2.5" ry="1.5" fill="url(#${u}s)"/>`;
+  // 가슴·골반 볼륨
+  body+=`<ellipse cx="${lerp(P.n,P.p,.28)[0]}" cy="${lerp(P.n,P.p,.28)[1]}" rx="6.4" ry="6.4" fill="url(#${hot.has('torso')?u+'t':u+'s'})" opacity=".9"/>`;
+  body+=`<ellipse cx="${P.p[0]}" cy="${P.p[1]}" rx="5.2" ry="5.2" fill="url(#${hot.has('thigh1')||hot.has('torso')&&P.hl[1]>P.p[1]-4?u+'t':u+'s'})"/>`;
+  body+=`<ellipse cx="${P.h[0]}" cy="${P.h[1]}" rx="5.2" ry="5.8" fill="url(#${u}h)"/>`;
+  // 소품(벽·밴드·벤치·자전거)
+  let ex='';
+  (P.ex||[]).forEach(e=>{
+    if(e[0]==='ln') ex+=`<line x1="${e[1]}" y1="${e[2]}" x2="${e[3]}" y2="${e[4]}" stroke="#6b6b6b" stroke-width="2.2" stroke-linecap="round"/>`;
+    if(e[0]==='circ') ex+=`<circle cx="${e[1]}" cy="${e[2]}" r="${e[3]}" fill="none" stroke="#777" stroke-width="1.4" stroke-dasharray="2.5 2"/>`;
+    if(e[0]==='ar') ex+=`<line x1="${e[1]}" y1="${e[2]}" x2="${e[3]}" y2="${e[4]}" stroke="#3fd1b0" stroke-width="1.6" marker-end="url(#${u}a)"/>`;
+    if(e[0]==='arc') ex+=`<path d="M${e[1]} ${e[2]} Q${(e[1]+e[3])/2} ${e[2]-e[5]} ${e[3]} ${e[4]}" fill="none" stroke="#3fd1b0" stroke-width="1.3" stroke-dasharray="2.5 2" opacity=".8"/>`;
+  });
+  const minX=Math.min(P.h[0],P.f1[0],P.f2[0],P.w1[0],P.w2[0]), maxX=Math.max(P.h[0],P.f1[0],P.f2[0],P.w1[0],P.w2[0]);
+  return `<svg viewBox="0 0 100 80"><defs>
+   <radialGradient id="${u}bg" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#1e1e1e"/></radialGradient>
+   <radialGradient id="${u}s" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#e4e1dc"/><stop offset=".55" stop-color="#b3afa9"/><stop offset="1" stop-color="#6e6b67"/></radialGradient>
+   <radialGradient id="${u}f" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#9c9893"/><stop offset="1" stop-color="#4f4c49"/></radialGradient>
+   <radialGradient id="${u}h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ebe8e3"/><stop offset="1" stop-color="#8a8682"/></radialGradient>
+   <radialGradient id="${u}t" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#7ef0d4"/><stop offset=".5" stop-color="#2fc4a2"/><stop offset="1" stop-color="#147a65"/></radialGradient>
+   <radialGradient id="${u}sh"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+   <marker id="${u}a" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#3fd1b0"/></marker></defs>
+   <rect x="-80" y="-20" width="260" height="120" fill="url(#${u}bg)"/>
+   <rect x="-80" y="75" width="260" height="30" fill="#161616"/><line x1="-80" y1="75" x2="180" y2="75" stroke="#444" stroke-width=".6"/>
+   <ellipse cx="${(minX+maxX)/2}" cy="75.5" rx="${(maxX-minX)/2+6}" ry="2.2" fill="url(#${u}sh)"/>
+   ${ex}${body}</svg>`;
+}
+
+/* ================= 부위 아이콘 (바디맵) ================= */
+const BODY=[['c','head',30,9,7],['r','neck',27,15,6,5],['r','chest',20,20,20,15],['c','shL',18,24,5],['c','shR',42,24,5],
+ ['r','abs',22,36,16,16],['r','pelvis',20,52,20,10],['r','uaL',10,27,7,17],['r','uaR',43,27,7,17],['r','faL',8,45,7,17],['r','faR',45,45,7,17],
+ ['r','thL',20,63,9,20],['r','thR',31,63,9,20],['c','knL',24.5,85,4],['c','knR',35.5,85,4],['r','shinL',21,89,7,10],['r','shinR',32,89,7,10],
+ ['e','ftL',24,101,5,2.5],['e','ftR',36,101,5,2.5]];
+function bodySVG(on,col,back){
+  return `<svg viewBox="0 0 60 106">`+BODY.map(b=>{
+    const f=on.includes(b[1])?col:'#333';
+    if(b[0]==='c') return `<circle cx="${b[2]}" cy="${b[3]}" r="${b[4]}" fill="${f}"/>`;
+    if(b[0]==='e') return `<ellipse cx="${b[2]}" cy="${b[3]}" rx="${b[4]}" ry="${b[5]}" fill="${f}"/>`;
+    return `<rect x="${b[2]}" y="${b[3]}" width="${b[4]}" height="${b[5]}" rx="3" fill="${f}"/>`;
+  }).join('')+(back?`<text x="56" y="8" font-size="7" fill="#777" text-anchor="end">뒤</text>`:'')+`</svg>`;
+}
+
+/* ================= 운동 DB =================
+   [이름, 처방, 이미지(파일명.png) 또는 픽토그램 키, 팁]                       */
+const X=(n,rx,im,tp='')=>({n,rx,im,tp});
+const CARDIO_REHAB={
+  bike:X('실내 자전거','20분','bike','무저항 → 가벼운 저항 · 대화 가능한 강도'),
+  ellip:X('일립티컬','15~20분','elliptical machine.png','관절 충격 거의 없음'),
+  walk:X('평지 걷기','20~30분','walk','바른 자세 · 팔 자연스럽게'),
+  row:X('로잉 머신','10~15분','rowing machine.png','가볍게 · 발목 부담 적음'),
+};
+const REHAB={
+ neck:{nm:'목·거북목',body:['neck'],warm:[X('목 옆 스트레칭','좌우 30초','neck_side'),X('어깨 으쓱 돌리기','10회 ×2','shrug')],
+  st:[[X('턱 당기기','10초 × 10회','chin_tuck','뒤통수를 뒤로 민다는 느낌'),X('누워서 호흡','1분 × 3','breathe','갈비뼈 아래로 숨 채우기'),X('견갑 모으기','3 × 12','band_row','밴드 없이 날개뼈만')],
+      [X('월 슬라이드','3 × 12','wall_slide','허리 뜨지 않게'),X('밴드 로우','3 × 15','band_row'),X('밴드 외회전','3 × 15','ext_rot')],
+      [X('시티드 로우 머신','3 × 12','seated low machine.png','가슴 펴고 당기기'),X('랫풀다운','3 × 12','lar pull down.png','가벼운 무게'),X('리어 델트 머신','3 × 15','bent over lateral raise machine.png')]],
+  cardio:['walk','ellip'],cool:[X('가슴 열기 (문틀)','30초 × 2','doorway'),X('목 옆 스트레칭','좌우 30초','neck_side')]},
+ shoulder:{nm:'어깨',body:['shL','shR'],warm:[X('어깨 크로스','좌우 30초','arm_cross'),X('진자 운동','원 그리기 1분','pendulum','팔 힘 빼고 흔들기')],
+  st:[[X('진자 운동','1분 × 3','pendulum'),X('외회전 버티기','10초 × 8','ext_rot','벽에 손등 대고 등척성'),X('견갑 모으기','3 × 12','band_row')],
+      [X('밴드 외회전','3 × 15','ext_rot','팔꿈치 옆구리에 고정'),X('월 슬라이드','3 × 12','wall_slide'),X('밴드 로우','3 × 15','band_row')],
+      [X('숄더프레스 머신','3 × 12','shoulder press machine.png','통증 없는 범위까지만'),X('레터럴 레이즈 머신','3 × 15','lateral raise machine.png'),X('시티드 로우 머신','3 × 12','seated low machine.png')]],
+  cardio:['bike','walk'],cool:[X('어깨 크로스','좌우 30초','arm_cross'),X('가슴 열기 (문틀)','30초 × 2','doorway')]},
+ back:{nm:'허리',body:['abs'],back:1,warm:[X('캣 카우','10회','cat_cow'),X('무릎 당기기','좌우 30초','knee_chest')],
+  st:[[X('누워서 복식호흡','1분 × 3','breathe'),X('무릎 당기기','30초 × 3','knee_chest'),X('글루트 브릿지','2 × 10','bridge','엉덩이로 밀어 올리기')],
+      [X('버드독','3 × 10 (좌우)','bird_dog','허리 수평 유지'),X('데드버그','3 × 10','dead_bug','허리 바닥에 붙이기'),X('글루트 브릿지','3 × 15','bridge')],
+      [X('플랭크','3 × 30초','plank'),X('백 익스텐션 머신','3 × 12','back extension machine.png','과신전 금지'),X('힙 쓰러스트 머신','3 × 12','hip thrust machine.png')]],
+  cardio:['walk','ellip'],cool:[X('아기 자세','40초 × 2','child'),X('누워서 4자 스트레칭','좌우 30초','figure4'),X('고관절 앞 스트레칭','좌우 30초','hip_flexor')]},
+ hip:{nm:'골반·고관절',body:['pelvis'],warm:[X('고관절 앞 스트레칭','좌우 30초','hip_flexor'),X('누워서 4자 스트레칭','좌우 30초','figure4')],
+  st:[[X('클램쉘','2 × 15','clamshell','골반 뒤로 넘어가지 않게'),X('글루트 브릿지','2 × 10','bridge'),X('무릎 당기기','30초 × 3','knee_chest')],
+      [X('클램쉘','3 × 20','clamshell'),X('글루트 브릿지','3 × 15','bridge'),X('버드독','3 × 10','bird_dog')],
+      [X('힙 어브덕션 머신','3 × 15','hip abduction machine.png'),X('힙 쓰러스트 머신','3 × 12','hip thrust machine.png'),X('스미스 스플릿 스쿼트','3 × 10','smith machine split squart.png')]],
+  cardio:['bike','ellip'],cool:[X('누워서 4자 스트레칭','좌우 30초','figure4'),X('햄스트링 스트레칭','좌우 30초','hamstring')]},
+ knee:{nm:'무릎',body:['knL','knR'],warm:[X('발목 돌리기','좌우 1분','ankle_circ'),X('햄스트링 스트레칭','좌우 30초','hamstring')],
+  st:[[X('쿼드셋','5초 × 10회 × 3','quad_set','무릎 뒤로 바닥 누르기'),X('한발 서기','30초 × 3','one_leg'),X('글루트 브릿지','2 × 10','bridge')],
+      [X('미니 스쿼트','3 × 15 (0~30°)','mini_squat','무릎이 발끝 안쪽으로 안 모이게'),X('클램쉘','3 × 15','clamshell'),X('카프 레이즈','3 × 15','heel_raise')],
+      [X('핵 스쿼트 머신','3 × 12','hack squat machine.png','가볍게 · 통증 없는 깊이'),X('라잉 레그컬','3 × 12','lying leg curl machine.png'),X('힙 어브덕션 머신','3 × 15','hip abduction machine.png')]],
+  cardio:['bike','ellip'],cool:[X('허벅지 앞 스트레칭','좌우 30초','quad_stand'),X('햄스트링 스트레칭','좌우 30초','hamstring'),X('종아리 스트레칭','좌우 30초','calf_wall')]},
+ ankle:{nm:'발목',body:['ftL','ftR','shinL','shinR'],warm:[X('발목 돌리기','좌우 1분','ankle_circ'),X('종아리 스트레칭','좌우 30초','calf_wall')],
+  st:[[X('발목 돌리기','2분','ankle_circ'),X('한발 서기','20초 × 3','one_leg','벽 짚고 시작'),X('카프 레이즈 (양발)','2 × 10','heel_raise')],
+      [X('카프 레이즈','3 × 15','heel_raise'),X('한발 서기','45초 × 3','one_leg','눈 감고 도전'),X('미니 스쿼트','3 × 15','mini_squat')],
+      [X('카프 레이즈 머신','3 × 15','calf raise machine.png'),X('시티드 카프 레이즈','3 × 15','seated calf raise.png'),X('스미스 런지','3 × 10','smith machine lunge.png')]],
+  cardio:['bike','row'],cool:[X('종아리 스트레칭','좌우 30초','calf_wall'),X('햄스트링 스트레칭','좌우 30초','hamstring')]},
+};
+const STAGE=[{t:'1단계',s:'통증 완화',g:'통증·붓기 줄이기 · 주 3회 저강도',m:15},{t:'2단계',s:'기능 회복',g:'가동범위·근지구력 회복 · 주 3~4회',m:20},{t:'3단계',s:'근력 강화',g:'재발 방지 근력 · 주 3~4회',m:25}];
+
+const CARDIO_BP=[X('경사 걷기','30~40분','treadmill running machine.png','경사 12% · 5.5km/h'),X('천국의 계단','20~30분','step machine.png','손잡이 잡지 않기')];
+const HIIT_BP=X('로잉 인터벌','30초 전력 / 60초 회복 × 8','rowing machine.png','주 2회 · 웨이트 없는 날');
+const BP={
+ chest:{nm:'가슴',body:['chest'],warm:[X('어깨 크로스','좌우 30초','arm_cross'),X('가슴 열기 (문틀)','30초 × 2','doorway')],
+  main:[X('인클라인 벤치 머신','4 × 10~12','incline bench press machine.png','윗가슴 볼륨'),X('벤치프레스 머신','4 × 10','bench press machine.png'),X('펙덱 플라이','3 × 15','pec deck fly.png','끝에서 1초 쥐어짜기'),X('어시스트 딥스','3 × 12','assist dips.png')],
+  cool:[X('가슴 열기 (문틀)','30초 × 2','doorway'),X('옆구리 스트레칭','좌우 30초','side_bend')]},
+ back:{nm:'등',body:['chest'],back:1,warm:[X('캣 카우','10회','cat_cow'),X('옆구리 스트레칭','좌우 30초','side_bend')],
+  main:[X('랫풀다운','4 × 12','lar pull down.png','팔꿈치로 당기기'),X('시티드 로우 머신','4 × 12','seated low machine.png'),X('원암 하이로우','3 × 12','one arm high row machine.png'),X('어시스트 풀업','3 × 10','assist pull up.png')],
+  cool:[X('아기 자세','40초 × 2','child'),X('옆구리 스트레칭','좌우 30초','side_bend')]},
+ shoulder:{nm:'어깨',body:['shL','shR'],warm:[X('어깨 크로스','좌우 30초','arm_cross'),X('월 슬라이드','12회','wall_slide')],
+  main:[X('숄더프레스 머신','4 × 10','shoulder press machine.png'),X('레터럴 레이즈 머신','4 × 15','lateral raise machine.png','어깨 넓이의 핵심'),X('리어 델트 머신','3 × 15','bent over lateral raise machine.png'),X('스미스 슈러그','3 × 12','smith machine shrug.png')],
+  cool:[X('어깨 크로스','좌우 30초','arm_cross'),X('목 옆 스트레칭','좌우 30초','neck_side')]},
+ arm:{nm:'팔',body:['uaL','uaR','faL','faR'],warm:[X('어깨 크로스','좌우 30초','arm_cross'),X('월 슬라이드','12회','wall_slide')],
+  main:[X('암컬 머신','3 × 12','arm curl machine.png'),X('프리처 컬 머신','3 × 12','preacher curl machine.png'),X('트라이셉 익스텐션 머신','3 × 12','tricep extension machine.png'),X('오버헤드 트라이셉 머신','3 × 12','overhead triceps extension machine.png')],
+  cool:[X('어깨 크로스','좌우 30초','arm_cross'),X('가슴 열기 (문틀)','30초 × 2','doorway')]},
+ abs:{nm:'복근',body:['abs'],warm:[X('캣 카우','10회','cat_cow'),X('옆구리 스트레칭','좌우 30초','side_bend')],
+  main:[X('크런치 머신','3 × 15','crunch machine.png'),X('라잉 크런치 머신','3 × 15','lying crunch machine.png'),X('플랭크','3 × 45초','plank'),X('데드버그','3 × 12','dead_bug')],
+  cool:[X('아기 자세','40초 × 2','child'),X('무릎 당기기','좌우 30초','knee_chest')]},
+ legs:{nm:'하체',body:['thL','thR','shinL','shinR'],warm:[X('고관절 앞 스트레칭','좌우 30초','hip_flexor'),X('허벅지 앞 스트레칭','좌우 30초','quad_stand')],
+  main:[X('스미스 스쿼트','4 × 10','smith machine squart.png'),X('핵 스쿼트 머신','4 × 10','hack squat machine.png'),X('라잉 레그컬','3 × 12','lying leg curl machine.png'),X('카프 레이즈 머신','3 × 15','calf raise machine.png')],
+  cool:[X('허벅지 앞 스트레칭','좌우 30초','quad_stand'),X('햄스트링 스트레칭','좌우 30초','hamstring'),X('종아리 스트레칭','좌우 30초','calf_wall')]},
+ glute:{nm:'둔근',body:['pelvis'],back:1,warm:[X('누워서 4자 스트레칭','좌우 30초','figure4'),X('고관절 앞 스트레칭','좌우 30초','hip_flexor')],
+  main:[X('힙 쓰러스트 머신','4 × 12','hip thrust machine.png','정점에서 2초'),X('스미스 스티프 데드','3 × 10','smith machine stiff leg deadlift.png'),X('힙 어브덕션 머신','3 × 20','hip abduction machine.png'),X('스미스 불가리안','3 × 10 (좌우)','smith machine bulgarian split squart.png')],
+  cool:[X('누워서 4자 스트레칭','좌우 30초','figure4'),X('햄스트링 스트레칭','좌우 30초','hamstring')]},
+};
+const WEEK=[['월','가슴','chest'],['화','등','back'],['수','하체','legs'],['목','어깨·팔','shoulder'],['금','둔근·복근','glute'],['토','인터벌','hiit'],['일','휴식','']];
+
+/* ================= 상태 ================= */
+const KEY='fitlog_plan_v2', PSKEY='fitlog_plan_settings';
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+let st={goal:'bp',part:null,stage:0,done:{},date:'',memo:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function dayReset(){ if(st.date!==today()){st.done={};st.memo='';st.date=today();save();} }
+
+/* 설정: 목표 · D-day · 주간 계획(일=0 … 토=6) · 매일 유산소/스트레칭 */
+const PS_DEF={goal:'bp',dday:'',rehabPart:'knee',rehabStart:'',
+  weekBp:['rest','chest','back','legs','shoulder','glute','cardio'],
+  weekRehab:['rest','rehab','cardio','rehab','cardio','rehab','cardio'],
+  cardioMin:30,stretchMin:10};
+let PS={...PS_DEF}, psLoaded=false;
+function loadPS(){
+  let loc=null; try{loc=JSON.parse(localStorage.getItem(PSKEY)||'null')}catch(e){}
+  const cloud=(typeof userProfile!=='undefined'&&userProfile&&userProfile.planSettings)||null;
+  const src=loc||cloud; if(src) PS={...PS_DEF,...src};
+  psLoaded=!!src;
+}
+const savePS=()=>{try{localStorage.setItem(PSKEY,JSON.stringify(PS))}catch(e){}};
+loadPS();
+
+const col=()=>st.goal==='rehab'?'#4caf7d':'#e8533a';
+const isImg=s=>/\.(png|jpe?g|webp)$/i.test(s);
+/* 실사 사진이 생기면 img/stretch/ 에 넣고 여기 등록: 예) cat_cow:'stretch/cat_cow.png' */
+const STRETCH_PHOTOS={};
+const media=(im,c)=>STRETCH_PHOTOS[im]?`<img src="img/${STRETCH_PHOTOS[im]}" loading="lazy" alt="">`:isImg(im)?`<img src="img/${encodeURIComponent(im)}" loading="lazy" alt="">`:poseSVG(im,c);
+const DOW=['일','월','화','수','목','금','토'], ORDER=[1,2,3,4,5,6,0];
+
+/* 기간 계산 */
+function bpPhase(){
+  if(!PS.dday) return null;
+  const days=Math.ceil((new Date(PS.dday)-new Date(today()))/864e5);
+  if(days<0) return {days,nm:'촬영 완료',tip:'유지기 · 주 3~4회 웨이트 + 유산소 20분',cardio:20};
+  const w=days/7;
+  if(w>12) return {days,nm:'준비기',tip:'근육량 늘리기 · 웨이트 집중 · 유산소 20분',cardio:20};
+  if(w>4)  return {days,nm:'커팅기',tip:'체지방 감량 · 유산소 35분 · 식단 관리 시작',cardio:35};
+  return {days,nm:'피크기',tip:'선명도 · 고반복 · 유산소 40분 · 수분·염분 조절',cardio:40};
+}
+function rehabWeek(){ if(!PS.rehabStart) return null; return Math.max(1,Math.floor((new Date(today())-new Date(PS.rehabStart))/864e5/7)+1); }
+function rehabAutoStage(){ const w=rehabWeek(); if(!w) return 0; return w<=2?0:w<=6?1:2; }
+
+/* 특별한 날 (유산소 데이 · 휴식 데이) */
+const ST_FULL=[X('캣 카우','10회','cat_cow'),X('고관절 앞 스트레칭','좌우 30초','hip_flexor'),X('햄스트링 스트레칭','좌우 30초','hamstring'),X('누워서 4자 스트레칭','좌우 30초','figure4'),X('가슴 열기 (문틀)','30초 × 2','doorway'),X('아기 자세','40초 × 2','child')];
+const SPECIAL={
+  cardio:{nm:'유산소 데이',icon:'🏃',warm:[ST_FULL[0],ST_FULL[1]],cool:[ST_FULL[2],ST_FULL[3],ST_FULL[5]]},
+  hiit:{nm:'인터벌 데이',icon:'⚡',warm:[ST_FULL[0],ST_FULL[1]],cool:[ST_FULL[2],ST_FULL[3]]},
+  rest:{nm:'휴식 · 스트레칭',icon:'😴',warm:[],cool:ST_FULL},
+};
+
+/* 오늘 할 일 */
+function todayTask(){
+  if(!psLoaded) return null;
+  const g=PS.goal, k=(g==='rehab'?PS.weekRehab:PS.weekBp)[new Date().getDay()];
+  if(k==='rehab') return {goal:'rehab',part:PS.rehabPart,label:REHAB[PS.rehabPart].nm+' 재활'};
+  if(SPECIAL[k]) return {goal:g,part:'_'+k,label:SPECIAL[k].nm};
+  if(BP[k]) return {goal:'bp',part:k,label:BP[k].nm+' 바디프로필'};
+  return null;
+}
+function dayIcon(k,c){
+  if(k==='rehab') return bodySVG(REHAB[PS.rehabPart].body,c,REHAB[PS.rehabPart].back);
+  if(BP[k]) return bodySVG(BP[k].body,c,BP[k].back);
+  return SPECIAL[k]?SPECIAL[k].icon:'';
+}
+const dayName=k=>k==='rehab'?'재활':BP[k]?BP[k].nm:SPECIAL[k]?({cardio:'유산소',hiit:'인터벌',rest:'휴식'})[k]:'';
+
+/* ================= 운동 탭: 고르기 화면 ================= */
+function root(){return $('plan-root');}
+function setCls(el,g){el.className='plw'+(g==='rehab'?' rehab':'');}
+function renderPick(){
+  loadPS(); const db=st.goal==='rehab'?REHAB:BP, t=todayTask(), el=root(); setCls(el,st.goal);
+  let todayHtml='';
+  if(t){
+    const ph=PS.goal==='bp'?bpPhase():null, rw=PS.goal==='rehab'?rehabWeek():null;
+    const sub=ph?`D${ph.days>=0?'-'+ph.days:'+'+(-ph.days)} · ${ph.nm}`:rw?`${rw}주차 · ${STAGE[rehabAutoStage()].t} ${STAGE[rehabAutoStage()].s}`:'주간 계획';
+    const k=t.part.startsWith('_')?t.part.slice(1):(t.goal==='rehab'?'rehab':t.part);
+    todayHtml=`<div class="pl-today" onclick="PL.startToday()" style="--c:${t.goal==='rehab'?'#4caf7d':'#e8533a'}"><div class="ti">${dayIcon(k,t.goal==='rehab'?'#4caf7d':'#e8533a')}</div>
+      <div><small>${DOW[new Date().getDay()]}요일 오늘의 플랜</small><b>${t.label}</b><span>${sub}</span></div><div class="go">시작 ›</div></div>`;
+  }else{
+    todayHtml=`<div class="pl-today" onclick="PL.gotoSettings()"><div class="ti">🗓️</div><div><small>아직 주간 계획이 없어요</small><b>설정에서 플랜 만들기</b><span>목표 · 기간 · 요일만 정하면 끝</span></div><div class="go">설정 ›</div></div>`;
+  }
+  el.innerHTML=todayHtml+`<div class="pl-step">또는 직접 고르기</div>
+   <div class="pl-goals">
+    <div class="pl-goal ${st.goal==='rehab'?'on':''}" data-g="rehab" onclick="PL.goal('rehab')"><div class="ic">🩹</div><b>재활</b><span>통증 줄이고 기능 회복</span></div>
+    <div class="pl-goal ${st.goal==='bp'?'on':''}" data-g="bp" onclick="PL.goal('bp')"><div class="ic">💎</div><b>바디프로필</b><span>근육 선명 · 체지방 감량</span></div>
+   </div>
+   <div class="pl-step">부위</div>
+   <div class="pl-parts">${Object.entries(db).map(([k,v])=>
+    `<div class="pl-part ${st.part===k?'on':''}" onclick="PL.open('${k}')">${bodySVG(v.body,col(),v.back)}<b>${v.nm}</b></div>`).join('')}
+    <div class="pl-part" onclick="PL.open('_cardio')"><svg viewBox="0 0 60 106"><text x="30" y="62" font-size="34" text-anchor="middle">🏃</text></svg><b>유산소</b></div>
+    <div class="pl-part" onclick="PL.open('_rest')"><svg viewBox="0 0 60 106"><text x="30" y="62" font-size="34" text-anchor="middle">🧘</text></svg><b>스트레칭</b></div></div>`;
+}
+
+/* ================= 운동 탭: 루틴 화면 ================= */
+let ITEMS=[];
+const iid=x=>`${st.goal}-${st.part}-${st.stage}-${x.n}-${x.rx}`;
+function card(x,c){
+  const i=ITEMS.push(x)-1, id=iid(x);
+  return `<div class="pl-card ${st.done[id]?'done':''}" data-i="${i}" data-id="${id}" ${x._b==='주 2회'?'data-opt="1"':''} onclick="PL.zoom(${i})">
+    <div class="im">${media(x.im,c)}</div>${x._b?`<div class="badge">${x._b}</div>`:''}
+    <div class="ck" onclick="event.stopPropagation();PL.tick(this.parentNode)">${st.done[id]?'✓':''}</div>
+    <div class="tx"><div class="nm">${x.n}</div><div class="rx">${x.rx}</div>${x.tp?`<div class="tp">${x.tp}</div>`:''}</div></div>`;
+}
+function block(no,color,title,min,items,note,c){
+  if(!items.length) return '';
+  return `<div class="pl-blk" data-blk="${title}"><div class="pl-bh"><div class="dot" style="background:${color}">${no}</div>${title}<small>${note||''} ${min}분</small></div>
+  <div class="pl-cards">${items.map(x=>card(x,c)).join('')}</div></div>`;
+}
+function cur(){
+  if(st.part&&st.part.startsWith('_')) return SPECIAL[st.part.slice(1)];
+  return (st.goal==='rehab'?REHAB:BP)[st.part];
+}
+function cardioList(R,k){
+  if(R){ const rp=REHAB[st.part]||REHAB[PS.rehabPart]||REHAB.knee; return rp.cardio.map(x=>({...CARDIO_REHAB[x],_b:'택1'})); }
+  if(k==='hiit') return [{...HIIT_BP,_b:'오늘'}];
+  return [...CARDIO_BP.map(x=>({...x,rx:PS.cardioMin+'분',_b:'택1'})),{...HIIT_BP,_b:'주 2회'}];
+}
+function renderRoutine(){
+  ITEMS=[]; loadPS();
+  const d=cur(); if(!d){st.part=null;save();renderPick();return;}
+  const sp=st.part.startsWith('_')?st.part.slice(1):null, R=st.goal==='rehab', c=col();
+  const sw=Math.max(2,Math.round(PS.stretchMin/2)), sc=Math.max(3,PS.stretchMin-sw);
+  let main=[],cardio=[],mins,head='',title,subt;
+  if(sp){
+    title=d.nm; subt=sp==='rest'?'몸 풀기 · 회복':'스트레칭 → 유산소 → 쿨다운';
+    if(sp!=='rest') cardio=cardioList(R,sp);
+    mins=[sp==='rest'?0:sw, 0, sp==='rest'?0:(R?20:PS.cardioMin), sp==='rest'?Math.max(10,PS.stretchMin):sc];
+  }else if(R){
+    const S=STAGE[st.stage]; main=d.st[st.stage]; cardio=cardioList(R);
+    mins=[sw,S.m,20,sc]; title=d.nm+' 재활'; subt=S.t+' · '+S.s;
+    const rw=PS.goal==='rehab'&&PS.rehabPart===st.part?rehabWeek():null;
+    head=`<div class="pl-stages">${STAGE.map((s,i)=>`<div class="pl-stg ${i===st.stage?'on':''}" onclick="PL.stage(${i})">${s.t}<small>${s.s}</small></div>`).join('')}</div>
+      <div class="pl-gl">🎯 ${S.g}${rw?` · 재활 ${rw}주차`:''}</div>
+      <div class="pl-warn">⚠️ 통증이 10점 중 4점 이상이면 그 동작은 중단하세요. 진단받은 부상이 있으면 의료진 지시가 우선입니다. 2주간 통증 없이 수행되면 다음 단계로.</div>`;
+  }else{
+    main=d.main; cardio=cardioList(R); mins=[sw,35,PS.cardioMin,sc]; title=d.nm+' 바디프로필'; subt='스트레칭 → 웨이트 → 유산소 → 쿨다운';
+    const ph=bpPhase();
+    head=`<div class="pl-gl">🎯 반복 10~15회 · 세트 간 휴식 60초 · 마지막 2회가 힘든 무게${ph?`<br>📅 D${ph.days>=0?'-'+ph.days:'+'+(-ph.days)} ${ph.nm} · ${ph.tip}`:''}</div>`;
+  }
+  const tot=mins.reduce((a,b)=>a+b), cols=['var(--stretch)','var(--main)','var(--cardio)','var(--stretch)'], lb=['스트레칭','운동','유산소',sp==='rest'?'스트레칭':'쿨다운'];
+  let h=`<div class="pl-top"><button class="pl-back" onclick="PL.close()">‹</button>
+    <div><h2>${title}</h2><small>${subt}</small></div>${sp?`<div style="margin-left:auto;font-size:38px">${d.icon}</div>`:bodySVG(d.body,c,d.back)}</div>`+head+
+    `<div class="pl-tbar">${mins.map((m,i)=>m?`<div style="flex:${m};background:${cols[i]}">${m>=10?lb[i]+' ':''}${m}′</div>`:'').join('')}</div><div class="pl-tleg">총 ${tot}분</div>`;
+  let n=1;
+  h+=block(n,'var(--stretch)','워밍업 스트레칭',mins[0],d.warm||[],'',c); if((d.warm||[]).length)n++;
+  if(main.length){h+=block(n,'var(--main)',R?'재활 운동':'메인 웨이트',mins[1],main,'',c);n++;}
+  if(cardio.length){h+=block(n,'var(--cardio)','유산소',mins[2],cardio,R?'저충격 ·':(sp?'':'웨이트 직후 ·'),c);n++;}
+  h+=block(n,'var(--stretch)',sp==='rest'?'전신 스트레칭':'쿨다운 스트레칭',mins[3],d.cool,'',c);
+  if(!R&&!sp){ const wk=PS.weekBp; h+=`<div class="pl-step">이번 주 계획</div><div class="pl-week">${ORDER.map(i=>`<div class="${i===new Date().getDay()?'me':''}">${DOW[i]}<b>${dayName(wk[i])}</b></div>`).join('')}</div>`; }
+  h+=`<div class="pl-step">메모</div><textarea class="pl-memo" id="pl-memo" placeholder="통증 부위, 컨디션, 사용 무게...">${st.memo||''}</textarea>`;
+  h+=`<div class="pl-bar"><div class="in"><div class="pb"><i id="pl-fill"></i></div><span id="pl-txt">0/0</span><button id="pl-save" onclick="PL.save()">💾 저장</button></div></div>`;
+  const el=root(); setCls(el,st.goal); el.innerHTML=h;
+  $('pl-memo').oninput=e=>{st.memo=e.target.value;save();};
+  prog(); window.scrollTo(0,0);
+}
+function cards(){return [...root().querySelectorAll('.pl-card')].filter(c=>!c.dataset.opt);}
+function prog(){const cs=cards(),n=cs.filter(c=>c.classList.contains('done')).length;
+  if($('pl-fill'))$('pl-fill').style.width=(cs.length?n/cs.length*100:0)+'%'; if($('pl-txt'))$('pl-txt').textContent=`${n}/${cs.length}`;}
+
+/* 저장: 기존 records 구조(date 문서) 그대로 · 같은 날 기록과 병합 */
+async function saveRec(){
+  const R=st.goal==='rehab', d=cur(); if(!d) return;
+  const doneCards=[...root().querySelectorAll('.pl-card.done')];
+  if(!doneCards.length){ if(typeof showToast==='function') showToast('체크한 운동이 없어요','info'); return; }
+  const ds=(typeof toStr==='function')?toStr(new Date()):today();
+  const sp=st.part.startsWith('_');
+  const label=sp?d.nm:`${d.nm} ${R?'재활 '+STAGE[st.stage].t:'바디프로필'}`;
+  const newSets=doneCards.map(el=>{const x=ITEMS[+el.dataset.i];const blk=el.closest('.pl-blk').dataset.blk;return {ex:x.n,set:1,weight:'',reps:'',done:true,rx:x.rx,blk};});
+  const recs=(typeof records!=='undefined'&&Array.isArray(records))?records:[];
+  const ex=recs.find(r=>r.date===ds);
+  const names=new Set(newSets.map(s=>s.ex));
+  const sets=ex&&ex.sets?[...ex.sets.filter(s=>!names.has(s.ex)),...newSets]:newSets;
+  const total=cards().length;
+  const type=ex&&ex.type&&!String(ex.type).includes('부위플랜')?ex.type+'+부위플랜':'부위플랜';
+  const rec={...(ex||{}),id:ex?ex.id:Date.now(),date:ds,type,
+    exDone:new Set(sets.map(s=>s.ex)).size,exTotal:Math.max(total,ex?ex.exTotal||0:0),sets,
+    muscles:[...new Set([...(ex&&ex.muscles||[]),d.nm])],cond:(typeof selCond!=='undefined'?selCond:3),
+    memo:[ex&&ex.memo&&ex.memo!==st.memo?ex.memo:'',st.memo||''].filter(Boolean).join(' / '),
+    plan:{goal:st.goal,part:st.part,stage:R&&!sp?st.stage+1:null,label,done:doneCards.length,total},phase:'plan'};
+  const b=$('pl-save'); if(b){b.disabled=true;b.textContent='저장 중';}
+  let ok=false; try{ ok=window.saveRecord?await window.saveRecord(rec):false; }catch(e){console.warn('[FitLog plan] save',e);}
+  if(ok){ if(typeof records!=='undefined'){records=records.filter(r=>r.date!==ds);records.unshift(rec);}
+    if(typeof showToast==='function') showToast(`✅ 저장완료 · ${label} · ${doneCards.length}/${total}`,'success'); }
+  else if(typeof showToast==='function') showToast('저장 실패 · 로그인/네트워크 확인','error');
+  if(b){b.disabled=false;b.textContent='💾 저장';}
+}
+
+/* ================= 설정 탭: 나의 플랜 ================= */
+let selDayIdx=new Date().getDay();
+function renderSettings(){
+  const el=$('plan-settings'); if(!el) return; loadPS();
+  const g=PS.goal, c=g==='rehab'?'#4caf7d':'#e8533a', wk=g==='rehab'?PS.weekRehab:PS.weekBp;
+  setCls(el,g);
+  let h=`<div class="pl-step">① 나의 목표</div><div class="pl-goals">
+    <div class="pl-goal ${g==='rehab'?'on':''}" data-g="rehab" onclick="PL.ps('goal','rehab')"><div class="ic">🩹</div><b>재활</b><span>통증 줄이고 기능 회복</span></div>
+    <div class="pl-goal ${g==='bp'?'on':''}" data-g="bp" onclick="PL.ps('goal','bp')"><div class="ic">💎</div><b>바디프로필</b><span>근육 선명 · 체지방 감량</span></div></div>`;
+  if(g==='bp'){
+    const ph=bpPhase();
+    h+=`<div class="pl-step">② 기간</div><div class="ps-row"><div class="lb">📸 촬영일 (D-day)<small>정하면 시기별로 유산소가 자동 조절돼요</small></div><input type="date" value="${PS.dday}" onchange="PL.ps('dday',this.value)"></div>`;
+    if(ph) h+=`<div class="ps-phase">D${ph.days>=0?'-'+ph.days:'+'+(-ph.days)} · <b>${ph.nm}</b> — ${ph.tip}</div>`;
+  }else{
+    const rw=rehabWeek();
+    h+=`<div class="pl-step">② 재활 부위</div><div class="pl-parts">${Object.entries(REHAB).map(([k,v])=>
+      `<div class="pl-part ${PS.rehabPart===k?'on':''}" onclick="PL.ps('rehabPart','${k}')">${bodySVG(v.body,c,v.back)}<b>${v.nm}</b></div>`).join('')}</div>
+      <div class="pl-step">③ 기간</div><div class="ps-row"><div class="lb">🗓️ 재활 시작일<small>주차에 맞춰 단계가 자동 추천돼요</small></div><input type="date" value="${PS.rehabStart}" onchange="PL.ps('rehabStart',this.value)"></div>`;
+    if(rw) h+=`<div class="ps-phase">${rw}주차 · <b>${STAGE[rehabAutoStage()].t} ${STAGE[rehabAutoStage()].s}</b> 권장 — ${STAGE[rehabAutoStage()].g}</div>`;
+  }
+  h+=`<div class="pl-step">${g==='bp'?'③':'④'} 주간 계획 <span style="font-weight:400">· 요일을 눌러 바꾸기</span></div>
+   <div class="ps-wk">${ORDER.map(i=>`<div class="ps-day ${i===selDayIdx?'sel':''} ${i===new Date().getDay()?'now':''}" onclick="PL.selDay(${i})">${DOW[i]}<div class="di">${dayIcon(wk[i],c)}</div><b>${dayName(wk[i])}</b></div>`).join('')}</div>`;
+  const opts=g==='rehab'?['rehab','cardio','rest']:[...Object.keys(BP),'cardio','hiit','rest'];
+  h+=`<div class="ps-opts">${opts.map(k=>`<button class="ps-opt ${wk[selDayIdx]===k?'on':''}" onclick="PL.setDay('${k}')">${dayName(k)}</button>`).join('')}</div>`;
+  h+=`<div class="pl-step">${g==='bp'?'④':'⑤'} 매일 고정 <span style="font-weight:400">· 운동 없는 날도 유지</span></div>
+   <div class="ps-row"><div class="lb">🏃 유산소<small>${g==='rehab'?'재활은 저충격 20분 고정 권장':'웨이트 직후 · 유산소 데이 기준'}</small></div><div class="ps-stp"><button onclick="PL.ps('cardioMin',${Math.max(10,PS.cardioMin-5)})">−</button><b>${PS.cardioMin}분</b><button onclick="PL.ps('cardioMin',${Math.min(90,PS.cardioMin+5)})">+</button></div></div>
+   <div class="ps-row"><div class="lb">🧘 스트레칭<small>운동 전·후 합계</small></div><div class="ps-stp"><button onclick="PL.ps('stretchMin',${Math.max(6,PS.stretchMin-2)})">−</button><b>${PS.stretchMin}분</b><button onclick="PL.ps('stretchMin',${Math.min(30,PS.stretchMin+2)})">+</button></div></div>
+   <button class="ps-save" onclick="PL.savePS()">✅ 저장하고 오늘 운동 보기</button>`;
+  el.innerHTML=h;
+}
+
+window.PL={
+  goal(g){st.goal=g;st.part=null;save();renderPick();},
+  open(k){st.part=k;save();renderRoutine();},
+  close(){st.part=null;save();renderPick();window.scrollTo(0,0);},
+  stage(i){st.stage=i;save();renderRoutine();},
+  startToday(){const t=todayTask();if(!t)return;st.goal=t.goal;st.part=t.part;if(t.goal==='rehab'&&!t.part.startsWith('_'))st.stage=rehabAutoStage();save();renderRoutine();},
+  tick(el){const id=el.dataset.id;if(st.done[id])delete st.done[id];else st.done[id]=1;el.classList.toggle('done',!!st.done[id]);el.querySelector('.ck').textContent=st.done[id]?'✓':'';save();prog();if(navigator.vibrate)navigator.vibrate(15);},
+  zoom(i){const x=ITEMS[i];$('pl-zimg').innerHTML=media(x.im,col());$('pl-znm').textContent=`${x.n} · ${x.rx}`;$('pl-ztp').textContent=x.tp||'';$('pl-zoom').style.display='flex';},
+  save:saveRec,
+  render(){ dayReset(); st.part?renderRoutine():renderPick(); },
+  mode(m){ try{localStorage.setItem('fitlog_wmode',m)}catch(e){}
+    $('wm-plan').classList.toggle('on',m==='plan'); $('wm-legacy').classList.toggle('on',m!=='plan');
+    root().style.display=m==='plan'?'block':'none'; $('legacy-workout').style.display=m==='plan'?'none':'block';
+    if(m==='plan') PL.render(); },
+  /* 설정 */
+  settings:renderSettings,
+  ps(k,v){ PS[k]=v; if(k==='dday'){const ph=bpPhase(); if(ph) PS.cardioMin=ph.cardio;} psLoaded=true; savePS(); renderSettings(); },
+  selDay(i){selDayIdx=i;renderSettings();},
+  setDay(k){const wk=PS.goal==='rehab'?PS.weekRehab:PS.weekBp; wk[selDayIdx]=k; psLoaded=true; savePS();
+    selDayIdx=ORDER[(ORDER.indexOf(selDayIdx)+1)%7]; renderSettings();},
+  savePS(){ psLoaded=true; savePS(); try{ if(window.saveUserProfile) window.saveUserProfile({planSettings:PS}); }catch(e){}
+    st.goal=PS.goal; st.part=null; save();
+    if(typeof showToast==='function') showToast('✅ 나의 플랜 저장 완료','success');
+    PL.gotoWorkout(); },
+  gotoWorkout(){ const b=[...document.querySelectorAll('.nav-tab')].find(x=>x.textContent.trim()==='운동'); if(b) b.click(); },
+  gotoSettings(){ const b=[...document.querySelectorAll('.nav-tab')].find(x=>x.textContent.trim()==='설정'); if(b) b.click(); },
+  adv(btn){ const a=$('legacy-settings'); const on=a.style.display==='none'; a.style.display=on?'block':'none'; btn.textContent=on?'▴ 상세 설정 접기':'⚙️ 상세 설정 (신체정보 · 기준중량 · 기존 루틴) ▾'; }
+};
+
+/* ================= 달력: 몸무게 추이 ================= */
+let wRange='m';   // m=보이는 달, 3=최근 3개월, all=전체
+function wlog(){ try{ return (typeof weightLog!=='undefined'&&weightLog)||JSON.parse(localStorage.getItem('fitlog-weight-log')||'{}'); }catch(e){ return {}; } }
+function wMergeCloud(){
+  const cp=(typeof userProfile!=='undefined'&&userProfile&&userProfile.weightHist)||null;
+  if(!cp||!Array.isArray(cp)||typeof weightLog==='undefined') return false;
+  let ch=false; cp.forEach(o=>{ if(o&&o.d&&o.kg&&weightLog[o.d]==null){ weightLog[o.d]=o.kg; ch=true; } });
+  if(ch){ try{localStorage.setItem('fitlog-weight-log',JSON.stringify(weightLog));}catch(e){} }
+  return ch;
+}
+function wPush(){ try{ if(window.saveUserProfile&&typeof weightLog!=='undefined') window.saveUserProfile({weightHist:Object.entries(weightLog).map(([d,kg])=>({d,kg:+kg}))}); }catch(e){} }
+function wChart(pts){
+  const W=340,H=130,pl=6,pr=34,pt=14,pb=18;
+  if(pts.length<2) return `<div style="height:90px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">${pts.length?'기록이 2개 이상이면 그래프가 그려져요':'아직 기록이 없어요 · 아래에서 오늘 몸무게를 입력하세요'}</div>`;
+  const t0=new Date(pts[0][0]).getTime(), t1=new Date(pts[pts.length-1][0]).getTime(), span=Math.max(864e5,t1-t0);
+  const ks=pts.map(p=>p[1]); let lo=Math.min(...ks), hi=Math.max(...ks); if(hi-lo<1){const m=(hi+lo)/2;lo=m-.5;hi=m+.5;} const pad=(hi-lo)*.15; lo-=pad; hi+=pad;
+  const X=t=>pl+(new Date(t).getTime()-t0)/span*(W-pl-pr), Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  const line=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+  const area=line+`L${X(pts[pts.length-1][0]).toFixed(1)} ${H-pb}L${X(pts[0][0]).toFixed(1)} ${H-pb}Z`;
+  const iMin=ks.indexOf(Math.min(...ks)), iMax=ks.indexOf(Math.max(...ks)), last=pts.length-1;
+  const lab=(i,dy,c)=>`<text x="${X(pts[i][0])}" y="${Y(pts[i][1])+dy}" font-size="9" fill="${c}" text-anchor="middle" font-weight="700">${pts[i][1]}</text>`;
+  const md=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate();};
+  const grid=[0,.5,1].map(f=>{const v=lo+(hi-lo)*(1-f),y=pt+f*(H-pt-pb);return `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#2a2a2a"/><text x="${W-pr+4}" y="${y+3}" font-size="8.5" fill="#777">${v.toFixed(1)}</text>`;}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block"><defs><linearGradient id="wgr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4a9eff" stop-opacity=".35"/><stop offset="1" stop-color="#4a9eff" stop-opacity="0"/></linearGradient></defs>
+   ${grid}<path d="${area}" fill="url(#wgr)"/><path d="${line}" fill="none" stroke="#4a9eff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+   ${pts.map((p,i)=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${i===last?4:2.4}" fill="${i===last?'#fff':'#4a9eff'}" stroke="#4a9eff" stroke-width="1.5"><title>${p[0]} · ${p[1]}kg</title></circle>`).join('')}
+   ${iMax!==last?lab(iMax,-7,'#e8533a'):''}${iMin!==last&&iMin!==iMax?lab(iMin,13,'#4caf7d'):''}${lab(last,-8,'#fff')}
+   <text x="${pl}" y="${H-4}" font-size="8.5" fill="#777">${md(pts[0][0])}</text><text x="${W-pr}" y="${H-4}" font-size="8.5" fill="#777" text-anchor="end">${md(pts[last][0])}</text></svg>`;
+}
+function renderWeightTrend(){
+  const grid=$('cal-grid'); if(!grid) return;
+  let box=$('cal-weight'); if(!box){ box=document.createElement('div'); box.id='cal-weight'; grid.parentNode.insertBefore(box,grid); }
+  wMergeCloud();
+  const L=wlog(), all=Object.entries(L).filter(e=>+e[1]>0).map(e=>[e[0],+e[1]]).sort((a,b)=>a[0].localeCompare(b[0]));
+  const y=(typeof calYear!=='undefined')?calYear:new Date().getFullYear(), m=(typeof calMonth!=='undefined')?calMonth:new Date().getMonth();
+  const mk=`${y}-${String(m+1).padStart(2,'0')}`;
+  let pts;
+  if(wRange==='m') pts=all.filter(p=>p[0].startsWith(mk));
+  else if(wRange==='3'){ const s=new Date(y,m-2,1), e=new Date(y,m+1,0); const f=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); pts=all.filter(p=>p[0]>=f(s)&&p[0]<=f(e)); }
+  else pts=all;
+  const cur=pts.length?pts[pts.length-1][1]:null, diff=pts.length>1?+(cur-pts[0][1]).toFixed(1):null, mn=pts.length?Math.min(...pts.map(p=>p[1])):null;
+  const todayKg=L[(typeof toStr==='function')?toStr(new Date()):today()];
+  const chip=(k,t)=>`<button onclick="PL.wRange('${k}')" style="border:none;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;background:${wRange===k?'#4a9eff':'var(--surface2)'};color:${wRange===k?'#111':'var(--muted)'}">${t}</button>`;
+  const stat=(v,l,c)=>`<div style="flex:1;text-align:center"><div style="font-size:16px;font-weight:800;color:${c};font-family:var(--mono)">${v}</div><div style="font-size:10px;color:var(--muted)">${l}</div></div>`;
+  box.innerHTML=`<div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 12px 10px;margin:4px 0 12px">
+   <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><b style="font-size:14px;flex:1">⚖️ 몸무게 추이</b>${chip('m',(m+1)+'월')}${chip('3','3개월')}${chip('all','전체')}</div>
+   ${wChart(pts)}
+   <div style="display:flex;margin:8px 0 10px">${stat(cur!=null?cur+'kg':'—','현재','var(--text)')}${stat(diff!=null?(diff>0?'+':'')+diff+'kg':'—','기간 변화',diff==null?'var(--muted)':diff<0?'#4caf7d':diff>0?'#e8533a':'var(--text)')}${stat(mn!=null?mn+'kg':'—','최저','#4caf7d')}</div>
+   <div style="display:flex;gap:6px;align-items:center"><input id="cal-w-inp" type="number" step="0.1" inputmode="decimal" placeholder="${todayKg?'오늘 '+todayKg+'kg · 수정':'오늘 몸무게'}" style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px;font-size:14px;font-family:var(--mono)"><span style="color:var(--muted);font-size:13px">kg</span>
+   <button onclick="PL.wSave()" style="border:none;background:#4a9eff;color:#111;font-weight:800;border-radius:10px;padding:10px 16px;cursor:pointer;font-family:inherit">저장</button></div></div>`;
+  // 달력 칸: 직전 기록 대비 ▲▼
+  const idx={}; all.forEach((p,i)=>idx[p[0]]=i);
+  grid.querySelectorAll('.cal-cell[onclick]').forEach(c=>{
+    const mm=(c.getAttribute('onclick')||'').match(/(\d{4}-\d{2}-\d{2})/); if(!mm||idx[mm[1]]==null||idx[mm[1]]===0) return;
+    const i=idx[mm[1]], dv=+(all[i][1]-all[i-1][1]).toFixed(1); if(!dv) return;
+    const kgEl=[...c.querySelectorAll('div')].find(d=>/kg/.test(d.textContent)&&d.children.length<=2); if(!kgEl||kgEl.querySelector('.wd')) return;
+    kgEl.insertAdjacentHTML('beforeend',`<span class="wd" style="font-size:7px;color:${dv<0?'#4caf7d':'#e8533a'}">${dv<0?'▼':'▲'}</span>`);
+  });
+}
+PL.wRange=k=>{wRange=k;renderWeightTrend();};
+PL.wSave=()=>{
+  const v=parseFloat(($('cal-w-inp')||{}).value); if(!v||v<20||v>300){ if(typeof showToast==='function') showToast('올바른 체중을 입력해주세요 (20~300kg)','error'); return; }
+  const ds=(typeof toStr==='function')?toStr(new Date()):today();
+  if(typeof weightLog!=='undefined'){ weightLog[ds]=v; if(typeof saveWeightToStorage==='function') saveWeightToStorage(); else localStorage.setItem('fitlog-weight-log',JSON.stringify(weightLog)); }
+  if(typeof renderWeightCard==='function') try{renderWeightCard();}catch(e){}
+  if(typeof showToast==='function') showToast(`✅ ${v}kg 저장됨`,'success');
+  if(typeof renderCalendar==='function') renderCalendar(); else renderWeightTrend();
+};
+/* 기존 함수 확장: 달력 그릴 때 추이 표시 · 체중 저장 시 계정 동기화 */
+if(typeof window.renderCalendar==='function'){ const _rc=window.renderCalendar; window.renderCalendar=function(){ const r=_rc.apply(this,arguments); try{renderWeightTrend();}catch(e){console.warn('[weight]',e);} return r; }; }
+if(typeof window.saveWeightToStorage==='function'){ const _sw=window.saveWeightToStorage; window.saveWeightToStorage=function(){ const r=_sw.apply(this,arguments); wPush(); return r; }; }
+/* 로그인 후 클라우드 체중 기록 병합 (최대 60초 대기) */
+(function(){ let n=0; const t=setInterval(()=>{ n++; if(typeof userProfile!=='undefined'&&userProfile){ clearInterval(t); if(wMergeCloud()){ try{renderWeightCard();}catch(e){} } wPush(); } if(n>60) clearInterval(t); },1000); })();
+
+try{PL.mode(localStorage.getItem('fitlog_wmode')||'plan');}catch(e){console.warn('[plan] init',e);}
+})();
+</script>
 </body>
 </html>
