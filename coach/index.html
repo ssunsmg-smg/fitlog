@@ -447,7 +447,7 @@ function orderAdvice(items){
 
 /* ═════════ 라우팅 ═════════ */
 let TAB='today';
-function go(t){TAB=t;document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();window.scrollTo(0,0);}
+function go(t){TAB=t;clearInterval(TICK);document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();window.scrollTo(0,0);}
 function render(){ if(TAB==='today') (D.active?renderLive():D.active===null&&LAST_SUMMARY?renderSummary():renderToday()); else if(TAB==='log') renderLog(); else renderMe(); }
 let LAST_SUMMARY=null, PLAN=null, PICK=null;
 
@@ -519,12 +519,29 @@ let wl=null;async function wake(on){try{if(on&&'wakeLock' in navigator)wl=await 
 
 /* ═════════ 라이브 운동 ═════════ */
 let REST=null, TICK=null, COACH_MSG=null, PENDING=null;
-function elapsedMin(){return Math.floor((Date.now()-D.active.start)/6e4);}
-function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+/* 운동 시간 = 시작부터 지금까지 − 일시정지한 시간 */
+function elapsedMs(A,at){A=A||D.active;at=at||Date.now();return Math.max(0,at-A.start-(A.pausedMs||0)-(A.paused?at-A.paused:0));}
+function elapsedMin(){return Math.floor(elapsedMs()/6e4);}
+function fmt(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x;}
+function lastAct(A,noResume){let t=noResume?A.start:(A.resumedAt||A.start);A.items.forEach(it=>it.sets.forEach(x=>{if(x.t>t)t=x.t;}));if(A.cardio.startAt>t)t=A.cardio.startAt;return t;}
+function togglePause(){const A=D.active;if(A.paused){A.pausedMs=(A.pausedMs||0)+(Date.now()-A.paused);A.paused=0;A.resumedAt=Date.now();toast('▶ 다시 시작');}else{A.paused=Date.now();REST=null;toast('⏸ 일시정지');}persist();render();}
+function liveMenu(){openSheet(`<h3>운동 관리</h3><div style="display:flex;flex-direction:column;gap:8px">
+  <button class="btn" onclick="closeSheet();togglePause()">${D.active.paused?'▶ 다시 시작':'⏸ 일시정지'}</button>
+  <button class="btn pri" onclick="closeSheet();finishSession()">🏁 지금 마치고 저장</button>
+  <button class="btn" style="color:#ff8a70" onclick="cancelSession(this)">✕ 기록하지 않고 취소</button></div>`);}
+let cancelArm=0;function cancelSession(btn){if(Date.now()-cancelArm>3000){cancelArm=Date.now();btn.textContent='한 번 더 누르면 취소돼요';return;}closeSheet();D.active=null;REST=null;COACH_MSG=null;PENDING=null;wake(false);clearInterval(TICK);persist();toast('운동을 취소했어요');render();}
+function finishAtLast(){const A=D.active;A._endAt=Math.min(Date.now(),lastAct(A,true)+5*6e4);finishSession();}
+function resumeIdle(){const A=D.active;A.resumedAt=Date.now();A.pausedMs=(A.pausedMs||0)+(Date.now()-lastAct(A));persist();render();}
 function renderLive(){
   const A=D.active, rehab=A.mode==='rehab';
   const totalSets=A.items.reduce((a,it)=>a+(it.skipped?it.sets.length:Math.max(it.target.sets,it.sets.length)),0)||1, doneSets=A.items.reduce((a,it)=>a+it.sets.length,0);
-  let h=`<div class="live-top"><div class="t" id="clock">${fmt((Date.now()-A.start)/1000)}</div><div class="p"><i style="width:${Math.round(doneSets/totalSets*100)}%"></i></div><div class="tiny muted">${doneSets}/${totalSets}세트</div></div>
+  let h=`<div class="live-top"><div class="t" id="clock" style="${A.paused?'color:var(--wa)':''}">${fmt(elapsedMs()/1000)}</div><div class="p"><i style="width:${Math.round(doneSets/totalSets*100)}%"></i></div><div class="tiny muted">${doneSets}/${totalSets}</div>
+   <button class="btn sm" onclick="togglePause()" style="${A.paused?'background:var(--wa);border-color:var(--wa);color:#111':''}">${A.paused?'▶':'⏸'}</button><button class="btn sm" onclick="liveMenu()">⋯</button></div>`;
+  // 오래 방치된 세션
+  const idle=Date.now()-lastAct(A);
+  if(!A.paused&&idle>2*36e5) h+=coachHTML(`마지막 기록 후 <b>${Math.floor(idle/36e5)}시간</b>이 지났어요. 운동을 끝내셨나요?`,'bad',`<button class="btn sm pri" onclick="finishAtLast()">마지막 기록 시각으로 마치기</button><button class="btn sm" onclick="resumeIdle()">이어서 하기</button><button class="btn sm" onclick="liveMenu()">취소…</button>`);
+  if(A.paused) h+=coachHTML('⏸ <b>일시정지 중</b>이에요. 운동 시간이 멈춰 있어요.','warn',`<button class="btn sm co" onclick="togglePause()">▶ 다시 시작</button>`);
+  h+=`
   <div class="seg" style="margin-bottom:10px">${[['warm','스트레칭'],['main',rehab?'재활':'웨이트'],['cardio','유산소'],['cool','쿨다운']].map(([k,t])=>`<button class="${A.phase===k?'on':''}" onclick="phase('${k}')">${t}</button>`).join('')}</div>`;
   if(A.phase==='warm'||A.phase==='cool'){
     const L=A[A.phase];
@@ -546,7 +563,7 @@ function renderLive(){
 }
 function liveTick(){
   if(!D.active){clearInterval(TICK);return;}
-  const c=$('clock');if(c)c.textContent=fmt((Date.now()-D.active.start)/1000);
+  if(TAB!=='today')return;const c=$('clock');if(c&&!D.active.paused)c.textContent=fmt(elapsedMs()/1000);
   const C=D.active.cardio;if(D.active.phase==='cardio'&&C.startAt&&!C.done){const run=(Date.now()-C.startAt)/1000;if($('ctime'))$('ctime').textContent=fmt(run);if($('cbar'))$('cbar').style.width=Math.min(100,run/(C.min*60)*100)+'%';if(run>=C.min*60&&!C._beeped){C._beeped=1;beep();toast('🎉 유산소 목표 달성!');}}
   if(REST){const left=REST.end-Date.now();if($('rt'))$('rt').textContent=fmt(left/1000);if($('rb'))$('rb').style.width=Math.max(0,left/REST.dur*100)+'%';if(left<=0){REST=null;beep();if(navigator.vibrate)navigator.vibrate([200,100,200]);if(D.active.phase==='main')render();}}
 }
@@ -562,7 +579,7 @@ function liveMain(){
   let h='';
   // 시간 코칭
   const remain=A.items.filter((x,i)=>i>A.cur&&!x.sets.length&&!x.skipped);
-  if(elapsedMin()>A.minutes*.8&&remain.length>1) h+=coachHTML(`${elapsedMin()}분 지났어요. 유산소 시간을 지키려면 <b>${EXM[remain[remain.length-1].id].n}</b>은 건너뛰는 걸 추천해요.`,'warn',`<button class="btn sm co" onclick="skipItem(${A.items.indexOf(remain[remain.length-1])})">건너뛰기</button>`);
+  if(Date.now()-lastAct(A)<2*36e5&&elapsedMin()>A.minutes*.8&&remain.length>1) h+=coachHTML(`${elapsedMin()}분 지났어요. 유산소 시간을 지키려면 <b>${EXM[remain[remain.length-1].id].n}</b>은 건너뛰는 걸 추천해요.`,'warn',`<button class="btn sm co" onclick="skipItem(${A.items.indexOf(remain[remain.length-1])})">건너뛰기</button>`);
   orderAdvice(A.items).filter(a=>a.type==='order').forEach(a=>h+=coachHTML(a.msg,'warn',`<button class="btn sm co" onclick="fixOrder(${a.i},${a.j})">순서 바꾸기</button>`));
   if(COACH_MSG) h+=coachHTML(COACH_MSG.msg,COACH_MSG.cls,COACH_MSG.act||'');
   h+=`<div class="focus"><div class="im">${media(e.im)}<span class="tag">${A.cur+1}/${A.items.length} · ${PART[e.p].n}</span></div><div class="bd">
@@ -655,7 +672,7 @@ function finishSession(){
   const A=D.active;if(!A)return;
   const did=A.items.some(x=>x.sets.length)||A.cardio.done||A.warm.some(x=>x.done);
   if(!did&&!confirmSoft())return;
-  A.end=Date.now();A.durMin=Math.max(1,Math.round((A.end-A.start)/6e4));
+  if(A.paused){A.pausedMs=(A.pausedMs||0)+(Date.now()-A.paused);A.paused=0;}A.end=A._endAt||Date.now();delete A._endAt;A.durMin=Math.max(1,Math.round(elapsedMs(A,A.end)/6e4));
   const H=history(), rehab=A.mode==='rehab';
   const sum={sets:0,vol:0,prs:[],cardio:A.cardio.done?(A.cardio.actual||A.cardio.min):0};
   A.items.forEach(it=>{sum.sets+=it.sets.length;if(!rehab){it.sets.forEach(s=>sum.vol+=s.w*s.r);const b=bestE1(H,it.id),m=Math.max(0,...it.sets.map(s=>e1rm(s.w,s.r)));if(b>0&&m>b)sum.prs.push(EXM[it.id].n+' '+r1(m)+'kg');}});
