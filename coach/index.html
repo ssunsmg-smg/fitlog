@@ -94,10 +94,18 @@ nav.tabs button span{font-size:20px;filter:grayscale(1);opacity:.6}nav.tabs butt
 #toast.show{opacity:1;transform:translateX(-50%)}
 .seg{display:flex;background:var(--s2);border-radius:12px;padding:3px;gap:3px}.seg button{flex:1;border:none;background:none;padding:9px 0;border-radius:9px;font-size:13px;font-weight:700;color:var(--mu)}.seg button.on{background:var(--s1);color:var(--tx);box-shadow:0 1px 4px #0006}
 .field{display:flex;align-items:center;gap:10px;padding:12px;background:var(--s1);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px}.field .l{flex:1;font-size:13px;font-weight:700}.field .l small{display:block;font-size:11px;color:var(--mu);font-weight:500}
+.aib{background:var(--s2);border:1px solid var(--bd);border-radius:10px;width:36px;height:34px;font-size:17px;display:flex;align-items:center;justify-content:center}
+.chat{display:flex;flex-direction:column;gap:8px;margin:8px 0 10px;max-height:56vh;overflow:auto;padding-right:2px}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg.u{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--s2);border:1px solid var(--bd);border-bottom-left-radius:4px}.msg.a b{color:var(--co)}
+.msg.e{align-self:center;background:#e8533a1f;color:#ff9a85;font-size:12px}
+.typing{align-self:flex-start;color:var(--mu);font-size:12px;padding:4px 8px}
+.ain{display:flex;gap:6px}.ain textarea{flex:1;background:var(--s2);border:1px solid var(--bd);border-radius:12px;color:var(--tx);padding:10px;font-size:14px;resize:none;height:46px;font-family:inherit}
 </style>
 </head>
 <body>
-<header><h1>핏로그 <i>코치</i></h1><div class="sync" id="sync"><b></b><span>로컬</span></div></header>
+<header><h1>핏로그 <i>코치</i></h1><div class="sync" id="sync"><b></b><span>로컬</span></div><button class="aib" onclick="openAI()" title="AI 코치">💬</button></header>
 <main id="view"></main>
 <nav class="tabs"><button data-t="today" onclick="go('today')"><span>🏋️</span>오늘</button><button data-t="log" onclick="go('log')"><span>📈</span>기록</button><button data-t="me" onclick="go('me')"><span>👤</span>나</button></nav>
 <div id="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sheet-in"></div></div>
@@ -353,7 +361,7 @@ const CARDM={};CARDIO.forEach(c=>CARDM[c.id]=c);
 
 /* ═════════ 상태 ═════════ */
 const KEY='coach_v1';
-const DEF={profile:{goal:'bp',days:4,minutes:45,cardioMin:20,rehabPart:'knee',rehabStage:0,imported:false},sessions:[],legacy:[],weight:{},active:null,next:null,updatedAt:0};
+const DEF={profile:{goal:'bp',days:4,minutes:45,cardioMin:20,rehabPart:'knee',rehabStage:0,imported:false,aiUrl:''},sessions:[],legacy:[],weight:{},active:null,next:null,ai:[],updatedAt:0};
 let D=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)D={...D,...s,profile:{...DEF.profile,...(s.profile||{})}};}catch(e){}
 function persist(cloud){D.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){} if(cloud)cloudSaveState();}
@@ -689,7 +697,8 @@ function renderSummary(){
   if(sum.prs.length) h+=coachHTML('🎉 <b>신기록</b> · '+sum.prs.join(', '));
   h+=`<div class="h2">코치 리뷰</div>`+rev.map(r=>coachHTML(r.msg,r.cls||'',r.act||'')).join('');
   h+=`<div class="h2">다음 운동</div><div class="card row" style="gap:12px">${next.part?LIB.bodySVG(PART[next.part].body,'#e8533a',PART[next.part].back).replace('<svg','<svg style="width:40px;height:60px"'):'<div style="font-size:30px">🩹</div>'}<div><b style="font-size:16px">${next.label}</b><div class="tiny muted">${next.why||'회복 일정에 맞춰 예약했어요'}</div></div></div>
-  <button class="btn pri full" style="margin-top:14px" onclick="LAST_SUMMARY=null;render()">확인</button>`;
+  <button class="btn co full" style="margin-top:14px" onclick="openAI('오늘 운동을 평가하고 다음 운동에서 바꿀 점을 알려줘')">🧠 AI 코치에게 오늘 운동 평가받기</button>
+  <button class="btn pri full" style="margin-top:8px" onclick="LAST_SUMMARY=null;render()">확인</button>`;
   $('view').innerHTML=h;
 }
 
@@ -697,7 +706,7 @@ function renderSummary(){
 let LOGEX=null, WRANGE=30;
 function renderLog(){
   const H=history(), W=weekSets(H), today=new Date();
-  let h=`<div class="h2">최근 7일</div><div class="wk">${[6,5,4,3,2,1,0].map(k=>{const d=new Date();d.setDate(today.getDate()-k);const key=ds(d),hs=H.filter(x=>x.date===key);const parts=[...new Set(hs.flatMap(x=>[...x.parts]))];const rh=D.sessions.some(s=>s.date===key&&s.mode==='rehab');return `<div class="${hs.length?'has':''} ${k===0?'td':''}">${DOW[d.getDay()]}<br>${d.getDate()}<b>${rh?'재활':parts.map(p=>PART[p].n).join('·')||''}</b></div>`}).join('')}</div>
+  let h=`<button class="btn co full" style="margin-top:6px" onclick="openAI('이번 주 운동을 리뷰하고 다음 주 계획을 짜줘')">🧠 AI 주간 리뷰 받기</button><div class="h2">최근 7일</div><div class="wk">${[6,5,4,3,2,1,0].map(k=>{const d=new Date();d.setDate(today.getDate()-k);const key=ds(d),hs=H.filter(x=>x.date===key);const parts=[...new Set(hs.flatMap(x=>[...x.parts]))];const rh=D.sessions.some(s=>s.date===key&&s.mode==='rehab');return `<div class="${hs.length?'has':''} ${k===0?'td':''}">${DOW[d.getDay()]}<br>${d.getDate()}<b>${rh?'재활':parts.map(p=>PART[p].n).join('·')||''}</b></div>`}).join('')}</div>
   <div class="h2">이번 주 부위별 세트 <small>목표 대비</small></div><div class="card">${PIDS.map(p=>{const v=W[p],t=WEEK_TARGET[p],pc=Math.min(100,v/t*100);return `<div class="vb"><span class="l">${PART[p].n}</span><div class="b"><i style="width:${pc}%;background:${pc>=80?'var(--ok)':pc>=40?'var(--wa)':'var(--ac)'}"></i></div><span class="n">${v}/${t}</span></div>`}).join('')}</div>`;
   // 몸무게
   const all=Object.entries(D.weight).filter(e=>+e[1]>0).map(e=>[e[0],+e[1]]).sort((a,b)=>a[0].localeCompare(b[0]));
@@ -750,6 +759,11 @@ function renderMe(){
    <div class="field"><div class="l">주 몇 회<small>추천과 주간 목표 계산에 사용</small></div><div class="chips">${[3,4,5].map(n=>`<button class="chip ${p.days===n?'on':''}" onclick="setP('days',${n})">${n}회</button>`).join('')}</div></div>
    <div class="field"><div class="l">기본 운동 시간<small>운동 개수가 자동 조절돼요</small></div><div class="chips">${[30,45,60,75].map(n=>`<button class="chip ${p.minutes===n?'on':''}" onclick="setP('minutes',${n})">${n}</button>`).join('')}</div></div>`;
   h+=`<div class="field"><div class="l">🏃 유산소<small>매 세션 웨이트 후</small></div><div class="chips">${[10,15,20,30,40].map(n=>`<button class="chip ${p.cardioMin===n?'on':''}" onclick="setP('cardioMin',${n})">${n}분</button>`).join('')}</div></div>
+  <div class="h2">🧠 AI 코치</div>
+  <div class="field" style="flex-wrap:wrap"><div class="l">AI 서버 주소<small>Cloudflare Worker 주소 (설정 방법: coach/AI_설정방법.md)</small></div>
+   <input id="aiurl" value="${p.aiUrl||''}" placeholder="https://fitlog-coach.xxx.workers.dev" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:10px;color:var(--tx);padding:9px;font-size:13px" onchange="setP('aiUrl',this.value.trim())">
+   ${u?`<div class="tiny muted" style="width:100%">내 UID (Worker의 ALLOWED_UIDS에 넣기): <b style="color:var(--tx);user-select:all">${u.uid}</b> <button class="btn sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${u.uid}');toast('UID 복사됨')">복사</button></div>`:''}
+   <button class="btn sm" onclick="aiTest()">연결 테스트</button></div>
   <div class="h2">데이터</div>
   <div class="field"><div class="l">예전 핏로그 기록<small>${D.legacy.length?D.legacy.length+'일치 가져옴 · 회복도·지난 무게 추천에 사용':'로그인 후 가져올 수 있어요'}</small></div><button class="btn sm" onclick="importLegacy(true)" ${u?'':'disabled'}>가져오기</button></div>
   <div class="field"><div class="l">이 기기 데이터 초기화<small>클라우드 기록은 남아요</small></div><button class="btn sm" style="color:#ff8a70" onclick="if(confirmReset())resetLocal()">초기화</button></div>
@@ -806,6 +820,63 @@ async function importLegacy(manual){
     PLAN=null;if(!D.active)render();
   }catch(e){console.warn('import',e);if(manual)toast('가져오기 실패: '+(e.code||e.message));}
 }
+
+/* ═════════ AI 코치 ═════════ */
+function aiContext(){
+  const p=D.profile,H=history(),LT=lastTrained(H),W=weekSets(H),L=[];
+  const gl={bp:'바디프로필(근육 선명·체지방 감량)',strength:'근력 향상',rehab:'재활'}[p.goal];
+  L.push(`오늘: ${ds()}(${DOW[new Date().getDay()]})`);
+  L.push(`목표: ${gl} · 주 ${p.days}회 · 1회 ${p.minutes}분 · 매 세션 유산소 ${p.cardioMin}분`);
+  if(p.goal==='rehab')L.push(`재활: ${LIB.REHAB[p.rehabPart].nm} · ${LIB.STAGE[p.rehabStage].t} ${LIB.STAGE[p.rehabStage].s}`);
+  L.push('회복 상태(마지막 운동): '+PIDS.map(k=>`${PART[k].n} ${LT[k]?agoTxt(LT[k]):'없음'}`).join(', '));
+  L.push('최근 7일 세트/목표: '+PIDS.map(k=>`${PART[k].n} ${W[k]}/${WEEK_TARGET[k]}`).join(', '));
+  const wt=Object.entries(D.weight).sort((a,b)=>a[0].localeCompare(b[0])).slice(-10);
+  if(wt.length)L.push('몸무게 기록: '+wt.map(([d,k])=>d.slice(5)+' '+k+'kg').join(', '));
+  const since=Date.now()-21*864e5, ss=D.sessions.filter(s=>(s.end||s.start)>=since).slice(-14);
+  if(ss.length){L.push('\n최근 3주 코치 세션:');ss.forEach(s=>{
+    const nm=s.mode==='rehab'?LIB.REHAB[s.rehabPart].nm+' 재활('+LIB.STAGE[s.stage].t+')':PART[s.part].n+(s.add?'+'+PART[s.add].n:'');
+    const ex=s.items.filter(it=>it.sets.length||it.skipped).map(it=>{const e=EXM[it.id];const nmx=e?e.n:it.n;if(it.skipped&&!it.sets.length)return nmx+' 건너뜀';
+      return nmx+' '+it.sets.map(x=>s.mode==='rehab'?['통증없음','약간','아픔'][x.pain]:(e&&e.u==='kg'?x.w+'×'+x.r:x.r)+(x.rpe?['','쉬움','적당','힘듦'][x.rpe]:'')).join('/')+(it.target&&it.target.sets&&it.sets.length<it.target.sets?` (계획 ${it.target.sets}세트)`:'');}).join('; ');
+    L.push(`- ${s.date} ${nm} ${s.durMin||'?'}분: ${ex||'웨이트 없음'} | 유산소 ${s.cardio&&s.cardio.done?(CARDM[s.cardio.id]?CARDM[s.cardio.id].n:'')+' '+(s.cardio.actual||s.cardio.min)+'분':'안 함'} | 스트레칭 ${s.warm&&s.warm.some(x=>x.done)?'O':'X'}/${s.cool&&s.cool.some(x=>x.done)?'O':'X'}`);});}
+  const lg=D.legacy.slice(0,6);if(lg.length){L.push('\n예전 핏로그 앱 기록(최근):');lg.forEach(l=>L.push(`- ${l.date}: `+l.sets.slice(0,12).map(x=>x.ex+(x.w?' '+x.w+'×'+x.r:'')).join(', ')));}
+  if(D.active){const A=D.active;L.push('\n지금 진행 중인 운동: '+(A.mode==='rehab'?LIB.REHAB[A.rehabPart].nm+' 재활':PART[A.part].n)+` · ${elapsedMin()}분 경과 · 단계 ${A.phase}`);
+    A.items.forEach((it,i)=>{const e=EXM[it.id];L.push(`  ${i===A.cur?'▶':' '} ${e?e.n:it.n}: 목표 ${it.target&&it.target.w?it.target.w+'kg ':''}${it.target?it.target.sets+'세트':''} / 완료 ${it.sets.map(x=>x.pain!=null?['통증없음','약간','아픔'][x.pain]:(x.w?x.w+'×':'')+x.r).join(', ')||'없음'}`);});}
+  if(D.next)L.push('다음 예약: '+D.next.label);
+  return L.join('\n');
+}
+function mdLite(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^- /gm,'• ');}
+let AI_BUSY=false;
+function openAI(q){
+  const ready=D.profile.aiUrl&&USER;
+  const quick=['오늘 뭐 하면 좋을까?','이번 주 리뷰해줘','무게가 안 늘어요','운동 순서 괜찮아?','단백질 얼마나 먹어야 해?'];
+  openSheet(`<div class="row"><h3 style="flex:1;margin:0">🧠 AI 코치</h3>${D.ai.length?'<button class="btn sm" onclick="D.ai=[];persist();openAI()">새 대화</button>':''}</div>
+   ${ready?'':coachHTML(!USER?'AI 코치는 <b>로그인</b> 후 쓸 수 있어요. (나 탭 → Google 로그인)':'<b>AI 서버 주소</b>가 아직 없어요. 나 탭에서 Worker 주소를 넣어주세요. 설정 방법은 coach/AI_설정방법.md에 있어요.','warn',`<button class="btn sm co" onclick="closeSheet();go('me')">나 탭으로</button>`)}
+   <div class="chat" id="chat">${D.ai.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${m.role==='user'?mdLite(m.content):mdLite(m.content)}</div>`).join('')||'<div class="tiny muted" style="text-align:center;padding:16px 0">내 운동·몸무게 기록을 보고 답해요.<br>무엇이든 물어보세요.</div>'}</div>
+   <div class="chips" style="margin-bottom:8px">${quick.map(x=>`<button class="chip" onclick="aiSend('${x}')">${x}</button>`).join('')}</div>
+   <div class="ain"><textarea id="aiq" placeholder="예) 어깨가 뻐근한데 오늘 등 운동해도 될까?"></textarea><button class="btn pri" onclick="aiSend()">보내기</button></div>`);
+  const c=$('chat');if(c)c.scrollTop=c.scrollHeight;
+  if(q&&ready)aiSend(q);
+}
+async function aiCall(messages){
+  const tok=await USER.getIdToken();
+  const r=await fetch(D.profile.aiUrl,{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({context:aiContext(),messages})});
+  const j=await r.json().catch(()=>({error:'응답 형식 오류 ('+r.status+')'}));
+  if(!r.ok||j.error)throw new Error(j.error||('오류 '+r.status));
+  return j.text;
+}
+async function aiSend(q){
+  const el=$('aiq');q=(q||(el&&el.value)||'').trim();if(!q||AI_BUSY)return;
+  if(!USER||!D.profile.aiUrl){toast('로그인과 AI 서버 주소가 필요해요');return;}
+  D.ai.push({role:'user',content:q});if(el)el.value='';
+  const c=$('chat');if(c){if(D.ai.length===1)c.innerHTML='';c.insertAdjacentHTML('beforeend',`<div class="msg u">${mdLite(q)}</div><div class="typing" id="typing">🧠 기록을 보고 생각하는 중…</div>`);c.scrollTop=c.scrollHeight;}
+  AI_BUSY=true;
+  try{const t=await aiCall(D.ai.slice(-12));D.ai.push({role:'assistant',content:t});if(D.ai.length>40)D.ai=D.ai.slice(-40);persist();
+    if($('typing'))$('typing').remove();if(c){c.insertAdjacentHTML('beforeend',`<div class="msg a">${mdLite(t)}</div>`);c.scrollTop=c.scrollHeight;}}
+  catch(e){D.ai.pop();if($('typing'))$('typing').remove();if(c)c.insertAdjacentHTML('beforeend',`<div class="msg e">⚠️ ${mdLite(e.message)}</div>`);}
+  AI_BUSY=false;
+}
+async function aiTest(){if(!USER){toast('먼저 로그인해주세요');return;}if(!D.profile.aiUrl){toast('AI 서버 주소를 넣어주세요');return;}
+  toast('연결 확인 중…');try{const t=await aiCall([{role:'user',content:'연결 테스트야. 한 문장으로 인사해줘.'}]);toast('✅ 연결 성공: '+t.slice(0,40));}catch(e){toast('❌ '+e.message);}}
 
 /* ═════════ 시작 ═════════ */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D.active)wake(true);});
