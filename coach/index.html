@@ -344,7 +344,36 @@ const EX=[
  E('bulg','스미스 불가리안','glute','c','smith machine bulgarian split squart.png',2.5,[8,12],['불가리안 스플릿 스쿼트']),
  E('abd','힙 어브덕션','glute','i','hip abduction machine.png',5,[15,20],['힙 어브덕션 머신','힙 어덕션']),
  E('hext','힙 익스텐션 머신','glute','i','hip extension machine.png',5,[12,15],['힙 익스텐션','킥백','케이블 킥백']),
+
+ E('gbridge','글루트 브릿지','glute','i','bridge',0,[12,20],['브릿지','힙 브릿지'],'bw'),
+ E('clam','클램쉘','glute','i','clamshell',0,[15,20],[],'bw'),
+ E('birddog','버드독','abs','i','bird_dog',0,[8,12],[],'bw'),
+ E('boxsq','박스 스쿼트 (의자)','legs','c','mini_squat',0,[10,15],['의자 스쿼트','미니 스쿼트'],'bw'),
+ E('bandrow','밴드 로우','back','i','band_row',0,[12,15],[],'bw'),
+ E('wslide','월 슬라이드','shoulder','i','wall_slide',0,[10,12],[],'bw'),
 ];
+/* 안전 태그: spine 척추 압박 · flex 허리 굽힘 · hipflex 깊은 고관절 굽힘 · knee 무릎 · shoulder 어깨 · wrist 손목 */
+const RISK={bench:['shoulder','wrist'],dips:['shoulder','wrist'],decm:['shoulder'],squat:['spine','knee','hipflex'],hack:['knee','hipflex'],lunge:['knee','hipflex'],
+ bulg:['knee','hipflex','spine'],rdl:['spine','hipflex'],tbar:['spine'],bext:['spine'],shrug:['spine'],sohp:['spine','shoulder'],ohp:['shoulder'],lat_r:['shoulder'],
+ pull:['shoulder'],crunch:['flex'],lcrunch:['flex'],calf:['spine'],boxsq:['knee']};
+/* 난이도 1 쉬움(앉아서·정해진 궤도) 2 보통 3 어려움(자유도 높음·기술 필요) */
+const DIFF={bench:2,decm:2,dips:2,pull:2,tbar:2,bext:2,sohp:2,shrug:2,hack:2,plank:2,dbug:2,birddog:2,squat:3,lunge:3,rdl:3,bulg:3};
+/* 한 줄 요령 */
+const CUE={bench:'날개뼈 모으고 · 가슴 중앙으로 내리기',incm:'등받이에 등 붙이고 · 팔꿈치 45도',chestm:'손잡이는 가슴 높이 · 어깨 으쓱 금지',decm:'아랫가슴으로 밀기 · 천천히 내리기',
+ pec:'팔꿈치 살짝 굽혀 고정 · 가슴으로 모으기',dips:'몸 살짝 앞으로 · 어깨 아프면 얕게',lat:'가슴 들고 · 팔꿈치를 옆구리로 당기기',row:'가슴 패드에 붙이고 · 날개뼈부터 당기기',
+ hrow:'팔꿈치를 뒤로 · 허리는 고정',tbar:'허리 중립 유지 · 배꼽 쪽으로 당기기',pull:'어깨 내리고 · 가슴을 바에 가까이',bext:'엉덩이로 올리기 · 수평까지만',
+ ohp:'등받이에 붙이고 · 귀 옆까지 내리기',sohp:'복근 힘주고 · 허리 꺾지 않기',lat_r:'새끼손가락 살짝 위 · 어깨 높이까지만',rear:'팔꿈치로 벌리기 · 등 뒤로 모으기',
+ shrug:'위로만 올리기 · 돌리지 않기',curl:'팔꿈치 고정 · 천천히 내리기',pcurl:'끝까지 펴지 말고 · 반동 금지',tri:'팔꿈치 고정 · 끝에서 1초',otri:'팔꿈치 모으고 · 머리 뒤로 깊게',
+ crunch:'갈비뼈를 골반 쪽으로 말기',lcrunch:'목 당기지 않기 · 배로 말기',plank:'엉덩이 일직선 · 배꼽 당기기',dbug:'허리를 바닥에 붙인 채로',birddog:'허리 수평 · 천천히 뻗기',
+ squat:'무릎은 발끝 방향 · 통증 없는 깊이까지',hack:'등 패드에 붙이고 · 발 전체로 밀기',lunge:'상체 세우고 · 뒷무릎은 바닥 가까이',lcurl:'골반 패드에서 뜨지 않기',
+ calf:'끝까지 올리고 1초 · 천천히 내리기',scalf:'발뒤꿈치 깊게 내리기',thrust:'턱 당기고 · 엉덩이 끝까지 조이기',rdl:'엉덩이를 뒤로 빼며 · 허리 곧게',
+ bulg:'앞발에 체중 70% · 상체 살짝 앞으로',abd:'천천히 벌리고 · 1초 버티기',hext:'허리 말고 엉덩이로 밀기',gbridge:'발뒤꿈치로 밀고 · 엉덩이 조이기',
+ clam:'골반 고정 · 무릎만 열기',boxsq:'의자에 살짝 앉았다 일어나기',bandrow:'날개뼈 모으기 · 어깨 내리기',wslide:'허리 벽에 붙이고 · 팔 미끄러뜨리기'};
+EX.forEach(e=>{e.risk=RISK[e.id]||[];e.diff=DIFF[e.id]||1;e.cue=CUE[e.id]||'';});
+/* 통증 부위 → 피해야 할 태그 · 준비운동으로 쓸 재활 프로그램 */
+const PAIN_RISK={'목':['spine'],'어깨':['shoulder'],'손목':['wrist'],'허리':['spine','flex'],'고관절':['hipflex'],'무릎':['knee'],'발목':[]};
+const PAIN_REHAB={'목':'neck','어깨':'shoulder','허리':'back','고관절':'hip','무릎':'knee','발목':'ankle'};
+function riskyFor(e){const c=D.profile.cautions||[];return c.some(x=>(PAIN_RISK[x]||[]).some(t=>e.risk.includes(t)));}
 const EXM={};EX.forEach(e=>EXM[e.id]=e);
 const PART={chest:{n:'가슴',body:['chest']},back:{n:'등',body:['chest'],back:1},shoulder:{n:'어깨',body:['shL','shR']},arm:{n:'팔',body:['uaL','uaR','faL','faR']},abs:{n:'복근',body:['abs']},legs:{n:'하체',body:['thL','thR','shinL','shinR']},glute:{n:'둔근',body:['pelvis'],back:1}};
 const PIDS=Object.keys(PART);
@@ -399,8 +428,8 @@ const REC_COL={red:'#e8533a',yel:'#f0a500',grn:'#4caf7d'};
 function agoTxt(ts){if(!ts)return '기록 없음';const h=hoursAgo(ts);if(h<24)return '오늘';const d=Math.floor(h/24);return d===1?'어제':d+'일 전';}
 
 /* ═════════ 추천 엔진 ═════════ */
-function goalRR(e){const g=D.profile.goal;if(e.u!=='kg')return e.rr;if(g==='strength'&&e.k==='c')return [5,8];return e.rr;}
-function restSec(e){const g=D.profile.goal;if(e.u==='s')return 45;if(e.k==='c')return g==='strength'?150:90;return 60;}
+function goalRR(e){const g=D.profile.goal;if(e.u!=='kg')return e.rr;if(g==='strength'&&e.k==='c')return [5,8];if(g==='hybrid')return e.k==='c'?[6,8]:[12,15];return e.rr;}
+function restSec(e){const g=D.profile.goal;if(e.u==='s'||e.u==='bw')return 45;if(e.k==='c')return g==='strength'?150:g==='hybrid'?120:90;return 60;}
 function recommend(atTs){
   const H=history(), LT=lastTrained(H), W=weekSets(H), now=atTs||Date.now();
   const sc=PIDS.map(p=>{const h=LT[p]?(now-LT[p])/36e5:999;let s=Math.min(h,168)/24+(WEEK_TARGET[p]-W[p])/WEEK_TARGET[p]*4;if(p==='abs'||p==='arm')s-=1.5;if(h<48)s-=20;return {p,s,h};}).sort((a,b)=>b.s-a.s);
@@ -415,8 +444,11 @@ function recommend(atTs){
 function buildPlan(part,add){
   const H=history(), mins=D.profile.minutes, n=mins<=30?3:mins<=45?4:mins<=60?5:6;
   const pick=(p,cnt)=>{
-    const pool=EX.filter(e=>e.p===p&&!(D.profile.avoid||[]).includes(e.id)), used=e=>lastPerf(H,e.id)?1:0;
-    const cs=pool.filter(e=>e.k==='c').sort((a,b)=>used(b)-used(a)), is=pool.filter(e=>e.k==='i').sort((a,b)=>used(b)-used(a));
+    const pr=D.profile, maxD=pr.level==='new'?1:pr.level==='mid'?2:3;
+    let pool=EX.filter(e=>e.p===p&&!(pr.avoid||[]).includes(e.id)&&!riskyFor(e));
+    if(pool.filter(e=>e.diff<=maxD).length>=2) pool=pool.filter(e=>e.diff<=maxD);
+    const used=e=>lastPerf(H,e.id)?1:0, score=e=>used(e)*2-(e.diff-1)*(pr.level==='new'?2:.5)+(e.u==='kg'?.3:0);
+    const cs=pool.filter(e=>e.k==='c').sort((a,b)=>score(b)-score(a)), is=pool.filter(e=>e.k==='i').sort((a,b)=>score(b)-score(a));
     const nc=Math.min(cs.length,Math.max(1,Math.round(cnt*.55)));
     let out=[...cs.slice(0,nc),...is.slice(0,cnt-nc)];
     if(out.length<cnt) out=out.concat(cs.slice(nc,nc+cnt-out.length));
@@ -427,6 +459,7 @@ function buildPlan(part,add){
 }
 function target(H,e,short){
   const rr=goalRR(e), sets=short?3:(e.k==='c'?4:3), lp=lastPerf(H,e.id);
+  if(e.u==='bw'&&!lp) return {w:0,r:rr[1],sets,rr,note:'맨몸 · 천천히 정확하게'};
   if(e.u!=='kg') return {w:0,r:lp?Math.min(rr[1],Math.max(...lp.sets.map(s=>s.r))+ (e.u==='s'?5:1)):rr[0],sets,rr,note:lp?'지난번보다 조금 더':'첫 기록'};
   if(!lp) return {w:0,r:rr[1],sets,rr,note:'첫 기록 · 가벼운 무게로 시작해 맞춰가요'};
   const top=lp.sets.reduce((a,s)=>s.w>a.w||(s.w===a.w&&s.r>a.r)?s:a,lp.sets[0]);
@@ -464,16 +497,18 @@ function renderToday(){
   let h=briefHTML()+`<div class="h2">몸 상태 <small><span style="color:${REC_COL.red}">●</span> 회복 중 <span style="color:${REC_COL.yel}">●</span> 거의 <span style="color:${REC_COL.grn}">●</span> 준비 완료</small></div>${recMap}
   <div class="h2">${DOW[new Date().getDay()]}요일 추천</div>
   <div class="hero"><div class="top">${LIB.bodySVG(add?PART[part].body.concat(PART[add].body):PART[part].body,'#e8533a',PART[part].back)}
-   <div><small>${PICK?'직접 선택':'코치 추천'} · ${p.minutes}분</small><h2>${nm}</h2><ul>${(PICK?[]:R.why).map(w=>`<li>· ${w}</li>`).join('')}<li>· 스트레칭 + 유산소 ${p.cardioMin}분 포함</li></ul></div></div>
+   <div><small>${PICK?'직접 선택':'코치 추천'} · ${p.minutes}분</small><h2>${nm}</h2><ul>${(PICK?[]:R.why).map(w=>`<li>· ${w}</li>`).join('')}${(p.cautions||[]).length?`<li>· ${p.cautions.join('·')} 맞춤: 부담 큰 운동 제외</li>`:''}<li>· 스트레칭 + 유산소 ${p.cardioMin}분 포함</li></ul></div></div>
    <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px"><span class="tiny muted">다른 부위:</span>${PIDS.filter(x=>x!==part).map(x=>`<button class="chip" style="padding:5px 10px" onclick="pickPart('${x}')">${PART[x].n}${LT[x]&&hoursAgo(LT[x])<48?' ⏳':''}</button>`).join('')}${PICK?`<button class="chip on" style="padding:5px 10px" onclick="PICK=null;render()">↺ 추천</button>`:''}</div>
    <div class="row" style="margin-top:8px;gap:6px"><span class="tiny muted">시간:</span>${[30,45,60,75].map(m=>`<button class="chip ${p.minutes===m?'on':''}" style="padding:5px 10px" onclick="D.profile.minutes=${m};persist(true);PLAN=null;render()">${m}분</button>`).join('')}</div></div>`;
   const cp=cautionParts(), hit=[part,add].filter(x=>x&&cp[x]);
   if(hit.length) h+=coachHTML(`주의 부위(<b>${[...new Set(hit.flatMap(x=>cp[x]))].join('·')}</b>)가 쓰이는 날이에요. 첫 세트는 가볍게, <b>통증 없는 범위</b>까지만 하세요.`,'warn');
   oa.forEach(a=>h+=coachHTML(a.msg,a.type==='order'?'warn':'',a.type==='order'?`<button class="btn sm co" onclick="fixOrder(${a.i},${a.j})">순서 바꾸기</button>`:''));
-  h+=`<div class="plan"><span class="blk" style="background:#9b7fe833;color:#c3b0ff">① 워밍업 스트레칭 · 3분</span>`;
+  const pre=prehab(false);
+  h+=`<div class="plan"><span class="blk" style="background:#9b7fe833;color:#c3b0ff">① 워밍업${pre.length?' + '+[...new Set(pre.map(x=>x.pre))].join('·')+' 준비운동 · 8분':' 스트레칭 · 3분'}</span>`;
+  if(pre.length) h+=`<div class="tiny muted" style="margin:0 2px 4px">${pre.map(x=>x.n).join(' · ')}</div>`;
   h+=`<span class="blk" style="background:#e8533a33;color:#ff9a85">② 웨이트</span>`;
   PLAN.items.forEach((it,i)=>{const e=EXM[it.id],t=it.target;h+=`<div class="pi"><div class="no">${i+1}</div><div class="th">${media(e.im)}</div><div style="flex:1"><div class="nm">${e.n}</div><div class="tg">${tgtTxt(e,t)} · ${t.note}</div></div><button class="mn" style="background:none;border:none;color:var(--mu);font-size:18px" onclick="swapSheet(${i},'plan')">⇄</button></div>`;});
-  h+=`<span class="blk" style="background:#4a9eff33;color:#8cc2ff">③ 유산소 · ${p.cardioMin}분</span><span class="blk" style="background:#9b7fe833;color:#c3b0ff">④ 쿨다운 스트레칭 · 4분</span></div>
+  h+=`<span class="blk" style="background:#4a9eff33;color:#8cc2ff">③ ${lowImpact()?'저충격 ':''}유산소 · ${p.cardioMin}분</span><span class="blk" style="background:#9b7fe833;color:#c3b0ff">④ 쿨다운 스트레칭 · 4분</span></div>
   <button class="btn pri full" style="margin-top:14px;padding:15px;font-size:16px" onclick="startSession()">▶ 운동 시작</button>`;
   if(D.next&&D.next.date) h+=`<div class="tiny muted" style="text-align:center;margin-top:10px">지난 세션에서 예약한 다음 운동: ${D.next.label}</div>`;
   $('view').innerHTML=h;
@@ -499,11 +534,16 @@ function setsOf(rx){let m=rx.match(/^(\d+)\s*×/);if(m)return +m[1];m=rx.match(/
 
 /* ═════════ 세션 시작 ═════════ */
 function stretchFor(part,cool){const b=LIB.BP[part]||LIB.BP.legs;return (cool?b.cool:b.warm).map(x=>({n:x.n,rx:x.rx,im:x.im,done:false}));}
+/* 아픈 곳 맞춤 준비운동(재활 2단계 동작)·쿨다운 */
+function prehab(cool){const out=[],seen=new Set();(D.profile.cautions||[]).forEach(c=>{const r=LIB.REHAB[PAIN_REHAB[c]];if(!r)return;
+  (cool?r.cool:r.st[1]).forEach(x=>{if(!seen.has(x.n)&&out.length<(cool?3:4)){seen.add(x.n);out.push({n:x.n,rx:x.rx,im:x.im,done:false,pre:c});}});});return out;}
+function mergeList(a,b){const seen=new Set(a.map(x=>x.n));return a.concat(b.filter(x=>!seen.has(x.n)));}
+function lowImpact(){return (D.profile.cautions||[]).some(c=>['허리','고관절','무릎','발목'].includes(c));}
 function startSession(){
   const p=D.profile;
   D.active={id:'s'+Date.now(),mode:'gym',date:ds(),start:Date.now(),part:PLAN.part,add:PLAN.add,minutes:p.minutes,
-    phase:'warm',warm:stretchFor(PLAN.part,false),items:JSON.parse(JSON.stringify(PLAN.items)),cur:0,
-    cardio:{id:p.goal==='bp'?'incline':'bike',min:p.cardioMin,done:false,startAt:0},cool:stretchFor(PLAN.part,true),log:[]};
+    phase:'warm',warm:mergeList(prehab(false),stretchFor(PLAN.part,false)),items:JSON.parse(JSON.stringify(PLAN.items)),cur:0,
+    cardio:{id:lowImpact()?'ellip':p.goal==='strength'?'bike':'incline',min:p.cardioMin,done:false,startAt:0},cool:mergeList(prehab(true),stretchFor(PLAN.part,true)),log:[]};
   PLAN=null;PICK=null;persist();wake(true);render();
 }
 function startRehab(){
@@ -584,6 +624,7 @@ function liveMain(){
   if(COACH_MSG) h+=coachHTML(COACH_MSG.msg,COACH_MSG.cls,COACH_MSG.act||'');
   h+=`<div class="focus"><div class="im">${media(e.im)}<span class="tag">${A.cur+1}/${A.items.length} · ${PART[e.p].n}</span></div><div class="bd">
    <div class="row"><h3 style="flex:1">${e.n}</h3><button class="btn sm" onclick="swapSheet(${A.cur},'live')">⇄ 바꾸기</button></div>
+   ${e.cue?`<div class="tiny" style="color:var(--co);margin-top:2px">💡 ${e.cue}</div>`:''}
    <div class="tgt">목표 ${tgtTxt(e,t)}${lp?` · 지난번 ${lp.sets.map(s=>e.u==='kg'?s.w+'×'+s.r:s.r).join(', ')}`:''}</div>
    <div class="sets">${Array.from({length:Math.max(t.sets,it.sets.length+(it.sets.length<t.sets?0:0))}).map((_,i)=>{const s=it.sets[i];return s?`<div class="set e${s.rpe}">${e.u==='kg'?s.w+'×'+s.r:s.r+(e.u==='s'?'초':'회')}<small>${['','😊','💪','🥵'][s.rpe]||''}</small></div>`:`<div class="set ${i===it.sets.length?'cur':''}">${i+1}세트<small>${i===it.sets.length?'지금':''}</small></div>`;}).join('')}</div>`;
   if(REST) h+=`<div class="rest"><div class="t" id="rt">${fmt((REST.end-Date.now())/1000)}</div><div class="bar"><i id="rb"></i></div><button class="btn sm" onclick="REST.end+=30000">+30</button><button class="btn sm" onclick="REST=null;render()">건너뛰기</button></div>`;
@@ -591,7 +632,8 @@ function liveMain(){
     h+=`<div class="inp">${e.u==='kg'?`<div class="stp"><label>무게 (kg)</label><div class="v"><button onclick="adj('w',-${e.inc||1})">−</button><input id="iw" inputmode="decimal" value="${PENDING.w}" onchange="PENDING.w=+this.value||0"><button onclick="adj('w',${e.inc||1})">+</button></div></div>`:''}
      <div class="stp" ${e.u!=='kg'?'style="grid-column:1/3"':''}><label>${e.u==='s'?'시간 (초)':'횟수'}</label><div class="v"><button onclick="adj('r',-${e.u==='s'?5:1})">−</button><input id="ir" inputmode="numeric" value="${PENDING.r}" onchange="PENDING.r=+this.value||0"><button onclick="adj('r',${e.u==='s'?5:1})">+</button></div></div></div>
      <div class="tiny muted" style="margin:10px 0 0;text-align:center">세트를 끝내고 느낌을 누르면 기록돼요</div>
-     <div class="rpe"><button onclick="logSet(1)"><span>😊</span>쉬움</button><button onclick="logSet(2)"><span>💪</span>적당</button><button onclick="logSet(3)"><span>🥵</span>힘듦</button></div>`;
+     <div class="rpe"><button onclick="logSet(1)"><span>😊</span>쉬움</button><button onclick="logSet(2)"><span>💪</span>적당</button><button onclick="logSet(3)"><span>🥵</span>힘듦</button></div>
+     ${(D.profile.cautions||[]).length?`<button class="btn full sm" style="margin-top:6px;color:#ff9a85;border-color:#e8533a55" onclick="painSet()">⚠️ 통증이 있어요</button>`:''}`;
   }else{
     h+=`<div class="row" style="gap:6px;margin-top:4px"><button class="btn" onclick="D.active.items[${A.cur}]._more=1;render()">+ 세트 추가</button><button class="btn pri" style="flex:1" onclick="nextItem()">다음 운동 ›</button></div>`;
   }
@@ -600,6 +642,12 @@ function liveMain(){
   <div class="row" style="gap:6px;margin-top:8px"><button class="btn full" onclick="addSheet()">+ 운동 추가</button><button class="btn full" onclick="phase('cardio')">유산소로 ›</button></div>`;
   return h;
 }
+function painSet(){const A=D.active,it=A.items[A.cur],e=EXM[it.id];
+  const w=e.u==='kg'?+($('iw').value)||0:0,r=+($('ir').value)||0;if(r)it.sets.push({w,r,rpe:3,pain:1,t:Date.now()});
+  it.target.sets=it.sets.length;REST=null;PENDING=null;
+  COACH_MSG={cls:'bad',msg:`통증이 있으면 <b>${e.n}</b>은 오늘 여기까지 해요. 같은 부위의 더 편한 운동으로 바꾸거나 다음으로 넘어가세요.`,
+    act:`<button class="btn sm co" onclick="swapSheet(${A.cur},'live')">편한 운동으로 바꾸기</button><button class="btn sm" onclick="avoidEx('${e.id}');COACH_MSG=null;render()">앞으로 추천 안 함</button><button class="btn sm" onclick="nextItem()">다음 운동</button>`};
+  persist();render();}
 function adj(k,d){const el=$(k==='w'?'iw':'ir');PENDING[k]=r1(Math.max(0,(+el.value||0)+d));el.value=PENDING[k];}
 function jump(i){D.active.cur=i;COACH_MSG=null;PENDING=null;persist();render();}
 function skipItem(i){D.active.items[i].skipped=true;if(i===D.active.cur)nextItem();else{persist();render();}}
@@ -761,10 +809,11 @@ function delSess(id){D.sessions=D.sessions.filter(s=>s.id!==id);persist(true);cl
 /* ═════════ 나 ═════════ */
 function renderMe(){
   const p=D.profile,u=USER;
+  if(!p.setup) return wizard();
   let h=`<div class="card row" style="gap:12px;margin-top:6px">${u?`<img src="${u.photoURL||''}" style="width:42px;height:42px;border-radius:50%;background:#333" onerror="this.style.display='none'"><div style="flex:1"><b>${u.displayName||u.email}</b><div class="tiny muted">${u.email} · 클라우드 동기화 중</div></div><button class="btn sm" onclick="logout()">로그아웃</button>`:`<div style="flex:1"><b>로그인하면</b><div class="tiny muted">기기 간 동기화 + 예전 핏로그 기록을 추천에 반영</div></div><button class="btn sm pri" onclick="login()">Google 로그인</button>`}</div>
-  `+aboutHTML()+`
-  <div class="h2">목표</div><div class="seg">${[['bp','💎 바디프로필'],['strength','🏋️ 근력'],['rehab','🩹 재활']].map(([k,t])=>`<button class="${p.goal===k?'on':''}" onclick="setP('goal','${k}')">${t}</button>`).join('')}</div>
-  <div class="tiny muted" style="margin:6px 2px">${p.goal==='bp'?'10~15회 · 휴식 60~90초 · 유산소 비중 높게':p.goal==='strength'?'큰 운동 5~8회 · 휴식 2~3분 · 무게 중심':'부위·단계별 재활 동작 · 세트마다 통증 체크'}</div>`;
+  `+programHTML()+aboutHTML()+`
+  <div class="h2">목표</div><div class="seg">${[['hybrid','💪 근력+바디'],['bp','💎 바디'],['strength','🏋️ 근력'],['rehab','🩹 재활']].map(([k,t])=>`<button class="${p.goal===k?'on':''}" onclick="setP('goal','${k}')">${t}</button>`).join('')}</div>
+  <div class="tiny muted" style="margin:6px 2px">${p.goal==='hybrid'?'큰 운동 6~8회(힘) + 보조 운동 12~15회(라인) · 유산소 병행':p.goal==='bp'?'10~15회 · 휴식 60~90초 · 유산소 비중 높게':p.goal==='strength'?'큰 운동 5~8회 · 휴식 2~3분 · 무게 중심':'부위·단계별 재활 동작 · 세트마다 통증 체크'}</div>`;
   if(p.goal==='rehab') h+=`<div class="h2">재활 부위</div><div class="chips">${Object.entries(LIB.REHAB).map(([k,v])=>`<button class="chip ${p.rehabPart===k?'on':''}" onclick="setP('rehabPart','${k}')">${v.nm}</button>`).join('')}</div>
    <div class="h2">현재 단계</div><div class="seg">${LIB.STAGE.map((s,i)=>`<button class="${p.rehabStage===i?'on':''}" onclick="setP('rehabStage',${i})">${s.t} ${s.s}</button>`).join('')}</div>`;
   else h+=`<div class="h2">운동 습관</div>
@@ -836,7 +885,8 @@ async function importLegacy(manual){
 /* ═════════ AI 코치 ═════════ */
 function aiContext(){
   const p=D.profile,H=history(),LT=lastTrained(H),W=weekSets(H),L=[];
-  const gl={bp:'바디프로필(근육 선명·체지방 감량)',strength:'근력 향상',rehab:'재활'}[p.goal];
+  const gl={hybrid:'근력 향상 + 바디프로필(큰 운동은 무겁게, 보조 운동은 고반복)',bp:'바디프로필(근육 선명·체지방 감량)',strength:'근력 향상',rehab:'재활'}[p.goal];
+  if(p.level)L.push('운동 경험: '+{new:'초보(기구가 어려움, 쉬운 머신·맨몸 선호)',mid:'6개월~2년',pro:'2년 이상'}[p.level]);
   L.push(`오늘: ${ds()}(${DOW[new Date().getDay()]})`);
   const pf=[p.name&&('호칭 '+p.name),p.sex&&({m:'남성',f:'여성'}[p.sex]),p.age&&(p.age+'세'),p.height&&(p.height+'cm'),p.targetWeight&&('목표 체중 '+p.targetWeight+'kg'),p.dday&&('목표일 '+p.dday)].filter(Boolean);
   if(pf.length)L.push('프로필: '+pf.join(' · '));
@@ -898,7 +948,7 @@ async function aiTest(){if(!USER){toast('먼저 로그인해주세요');return;}
   toast('연결 확인 중…');try{const t=await aiCall([{role:'user',content:'연결 테스트야. 한 문장으로 인사해줘.'}]);toast('✅ 연결 성공: '+t.slice(0,40));}catch(e){toast('❌ '+e.message);}}
 
 /* ═════════ 나에 대한 기억 ═════════ */
-const CAUTION_MAP={'목':['shoulder'],'어깨':['shoulder','chest'],'손목':['arm','chest'],'허리':['back','legs','glute'],'무릎':['legs','glute'],'발목':['legs']};
+const CAUTION_MAP={'고관절':['legs','glute'],'목':['shoulder'],'어깨':['shoulder','chest'],'손목':['arm','chest'],'허리':['back','legs','glute'],'무릎':['legs','glute'],'발목':['legs']};
 function cautionParts(){const m={};(D.profile.cautions||[]).forEach(c=>(CAUTION_MAP[c]||[]).forEach(p=>(m[p]=m[p]||[]).push(c)));return m;}
 function avoidEx(id){const a=D.profile.avoid=D.profile.avoid||[];if(!a.includes(id))a.push(id);persist(true);toast(`${EXM[id]?EXM[id].n:id}는 이제 추천하지 않아요`);}
 function addMemory(text,src){text=(text||'').trim();if(!text)return;if(D.memory.some(m=>m.text===text))return;D.memory.push({id:'m'+Date.now(),text,src:src||'me',date:ds()});if(D.memory.length>40)D.memory=D.memory.slice(-40);persist(true);}
@@ -1018,9 +1068,74 @@ function wChart2(pts,avg,target){
 }
 function saveBody(){const f=parseFloat(($('b_fat')||{}).value),w=parseFloat(($('b_waist')||{}).value);if(!f&&!w){toast('체지방이나 허리둘레를 입력해주세요');return;}const k=ds();D.body[k]={...(D.body[k]||{}),...(f?{fat:f}:{}),...(w?{waist:w}:{})};persist(true);toast('✅ 기록했어요');render();}
 
+/* ═════════ 내 프로그램 만들기 ═════════ */
+let WZ=null;
+const GOAL_NM={hybrid:'근력 + 바디프로필',bp:'바디프로필',strength:'근력',rehab:'재활'};
+function wizard(step){
+  const p=D.profile;
+  if(!WZ) WZ={step:0,goals:p.goal==='hybrid'?['strength','bp']:p.goal==='rehab'?[]:[p.goal],pains:[...(p.cautions||[])],level:p.level||'new',days:p.days,minutes:p.minutes,avoid:[...(p.avoid||[])]};
+  if(step!=null) WZ.step=step;
+  const S=WZ.step, steps=['목표','아픈 곳','경험','우리 헬스장','일정'];
+  let h=`<div class="h2" style="margin-top:4px">📋 내 프로그램 만들기 <small>${S+1}/${steps.length} · ${steps[S]}</small></div>
+   <div style="display:flex;gap:4px;margin-bottom:14px">${steps.map((_,i)=>`<div style="flex:1;height:4px;border-radius:2px;background:${i<=S?'var(--ac)':'var(--s2)'}"></div>`).join('')}</div>`;
+  const opt=(on,ic,t,sub,fn)=>`<button class="card" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center;margin-bottom:8px;${on?'border-color:var(--ac);background:#e8533a14':''}" onclick="${fn}"><span style="font-size:26px">${ic}</span><span style="flex:1"><b style="font-size:15px">${t}</b><div class="tiny muted">${sub}</div></span><span style="font-size:18px">${on?'✅':'⬜'}</span></button>`;
+  if(S===0){
+    h+=`<div style="font-size:17px;font-weight:800;margin-bottom:10px">무엇을 원하세요? <span class="tiny muted">(여러 개 가능)</span></div>`;
+    [['strength','🏋️','근력','무게를 늘리고 힘을 키우기'],['bp','💎','바디프로필','체지방 줄이고 근육 선명하게'],['rehab','🩹','재활만','통증 회복이 최우선']].forEach(([k,ic,t,sub])=>h+=opt(WZ.goals.includes(k),ic,t,sub,`wzTog('goals','${k}')`));
+  }else if(S===1){
+    h+=`<div style="font-size:17px;font-weight:800;margin-bottom:4px">아프거나 조심할 곳이 있나요?</div><div class="tiny muted" style="margin-bottom:12px">고른 부위에 부담 큰 운동은 빼고, 매번 그 부위 준비운동을 넣어요</div>
+     <div class="pick" style="grid-template-columns:repeat(3,1fr)">${['허리','고관절','무릎','어깨','목','손목','발목'].map(c=>{const on=WZ.pains.includes(c),r=LIB.REHAB[PAIN_REHAB[c]];return `<button class="pk" style="padding:8px 4px;text-align:center;${on?'border-color:var(--ac);background:#e8533a1f':''}" onclick="wzTog('pains','${c}')">${r?LIB.bodySVG(r.body,on?'#e8533a':'#555',r.back).replace('<svg','<svg style="height:60px;width:auto"'):'<div style="font-size:30px;height:60px">✋</div>'}<div class="t" style="text-align:center">${c}${on?' ✓':''}</div></button>`}).join('')}</div>
+     <button class="btn full" style="margin-top:10px" onclick="WZ.pains=[];wizard()">아픈 곳 없어요</button>`;
+  }else if(S===2){
+    h+=`<div style="font-size:17px;font-weight:800;margin-bottom:10px">헬스장 운동 경험은?</div>`;
+    [['new','🌱','처음이거나 기구가 어려워요','앉아서 하는 쉬운 머신·맨몸 위주로'],['mid','🌿','6개월~2년','머신 + 스미스 정도'],['pro','🌳','2년 이상','프리웨이트·어려운 동작 포함']].forEach(([k,ic,t,sub])=>h+=opt(WZ.level===k,ic,t,sub,`WZ.level='${k}';wizard()`));
+  }else if(S===3){
+    const maxD=WZ.level==='new'?1:WZ.level==='mid'?2:3;
+    const list=EX.filter(e=>isImg(e.im)&&e.diff<=maxD);
+    h+=`<div style="font-size:17px;font-weight:800;margin-bottom:4px">우리 헬스장에 <u>없는</u> 기구를 눌러주세요</div><div class="tiny muted" style="margin-bottom:10px">회색으로 바뀐 기구는 추천하지 않아요. 나중에 운동 중에도 바꿀 수 있어요.</div>
+     <div class="pick">${list.map(e=>{const off=WZ.avoid.includes(e.id);return `<button class="pk" style="${off?'opacity:.3':''}" onclick="wzTog('avoid','${e.id}')"><div class="im">${media(e.im)}</div><div class="t">${off?'❌ ':''}${e.n}</div></button>`}).join('')}</div>`;
+  }else{
+    h+=`<div style="font-size:17px;font-weight:800;margin-bottom:10px">일정을 알려주세요</div>
+     <div class="field"><div class="l">주 몇 회</div><div class="chips">${[2,3,4,5].map(n=>`<button class="chip ${WZ.days===n?'on':''}" onclick="WZ.days=${n};wizard()">${n}회</button>`).join('')}</div></div>
+     <div class="field"><div class="l">1회 운동 시간</div><div class="chips">${[30,45,60,75].map(n=>`<button class="chip ${WZ.minutes===n?'on':''}" onclick="WZ.minutes=${n};wizard()">${n}분</button>`).join('')}</div></div>`;
+    h+=`<div class="h2">미리보기</div>`+programHTML(wzProfile(),true);
+  }
+  h+=`<div class="row" style="gap:8px;margin-top:16px">${S>0?`<button class="btn" onclick="wizard(${S-1})">‹ 이전</button>`:''}${S<steps.length-1?`<button class="btn pri" style="flex:1" onclick="wizard(${S+1})" ${S===0&&!WZ.goals.length&&!WZ.pains.length?'disabled':''}>다음 ›</button>`:`<button class="btn pri" style="flex:1" onclick="wzSave()">✅ 이 프로그램으로 시작</button>`}</div>`;
+  if(D.profile.setup) h+=`<button class="btn full" style="margin-top:8px;background:none" onclick="WZ=null;render()">닫기</button>`;
+  $('view').innerHTML=h;window.scrollTo(0,0);
+}
+function wzTog(k,v){const a=WZ[k];WZ[k]=a.includes(v)?a.filter(x=>x!==v):a.concat(v);if(k==='goals'&&v==='rehab'&&WZ.goals.includes('rehab'))WZ.goals=['rehab'];if(k==='goals'&&v!=='rehab')WZ.goals=WZ.goals.filter(x=>x!=='rehab');wizard();}
+function wzProfile(){const g=WZ.goals,goal=g.includes('rehab')?'rehab':g.includes('strength')&&g.includes('bp')?'hybrid':g[0]||'bp';
+  const rp=PAIN_REHAB[WZ.pains[0]]||'knee';
+  return {...D.profile,goal,cautions:WZ.pains,level:WZ.level,days:WZ.days,minutes:WZ.minutes,avoid:WZ.avoid,rehabPart:goal==='rehab'?rp:D.profile.rehabPart,
+    cardioMin:goal==='strength'?15:goal==='rehab'?20:WZ.minutes>=60?30:25};}
+function wzSave(){Object.assign(D.profile,wzProfile(),{setup:true});WZ=null;PLAN=null;persist(true);toast('✅ 내 프로그램을 만들었어요');go('today');}
+function programHTML(pp,preview){
+  const p=pp||D.profile; if(!p.setup&&!preview) return '';
+  const g=p.goal,c=p.cautions||[],low=c.some(x=>['허리','고관절','무릎','발목'].includes(x));
+  const pre=c.map(x=>LIB.REHAB[PAIN_REHAB[x]]).filter(Boolean).flatMap(r=>r.st[1].map(z=>z.n)),preU=[...new Set(pre)].slice(0,4);
+  const excl=EX.filter(e=>c.some(x=>(PAIN_RISK[x]||[]).some(t=>e.risk.includes(t)))).map(e=>e.n);
+  const lv={new:'쉬운 머신·맨몸 위주',mid:'머신 + 스미스',pro:'모든 운동'}[p.level||'new'];
+  const step=(n,col,t,d)=>`<div class="row" style="align-items:flex-start;gap:10px;margin:7px 0"><span class="blk" style="margin:0;background:${col}33;color:${col};min-width:22px;text-align:center">${n}</span><div style="flex:1;font-size:13px"><b>${t}</b><div class="tiny muted">${d}</div></div></div>`;
+  let h=`<div class="card" style="${preview?'':'margin-top:6px;'}background:linear-gradient(135deg,#e8533a1a,#1a1a1a 60%)">${preview?'':`<div class="row"><b style="font-size:15px;flex:1">📋 내 프로그램</b><button class="btn sm" onclick="WZ=null;wizard(0)">다시 만들기</button></div>`}
+   <div style="font-size:13px;margin:6px 0 8px">🎯 <b>${GOAL_NM[g]}</b>${c.length?` · ⚠️ <b>${c.join('·')}</b> 보호`:''} · 주 ${p.days}회 × ${p.minutes}분 · ${lv}</div>
+   <div class="tiny muted" style="margin-bottom:2px">매 세션 순서</div>`;
+  if(g==='rehab'){const r=LIB.REHAB[p.rehabPart];h+=step(1,'#9b7fe8','스트레칭 5분',r.warm.map(x=>x.n).join(' · '))+step(2,'#4caf7d',`${r.nm} 재활 동작`,'단계별 3~4가지 · 세트마다 통증 체크')+step(3,'#4a9eff','저충격 유산소 20분','실내 자전거·일립티컬')+step(4,'#9b7fe8','쿨다운 스트레칭',r.cool.map(x=>x.n).join(' · '));}
+  else{
+    h+=step(1,'#9b7fe8',preU.length?`${c.join('·')} 준비운동 8분`:'워밍업 스트레칭 3분',preU.length?preU.join(' · ')+' — 통증 부위 주변 근육을 먼저 깨워요':'부위별 동적 스트레칭');
+    if(g==='hybrid') h+=step(2,'#e8533a','근력 운동 2가지 · 4세트 × 6~8회','큰 운동으로 무거운 무게 · 휴식 2분')+step(3,'#f0a500','바디 운동 2가지 · 3세트 × 12~15회','고립 운동으로 근육 라인 · 휴식 1분');
+    else if(g==='strength') h+=step(2,'#e8533a','근력 운동 · 4세트 × 5~8회','무게 중심 · 휴식 2~3분');
+    else h+=step(2,'#e8533a','웨이트 · 3~4세트 × 10~15회','휴식 60~90초');
+    h+=step(g==='hybrid'?4:3,'#4a9eff',`${low?'저충격 ':''}유산소 ${p.cardioMin}분`,low?'일립티컬·실내 자전거 (계단·달리기 대신)':'경사 걷기·천국의 계단')+step(g==='hybrid'?5:4,'#9b7fe8','쿨다운 스트레칭',c.length?c.join('·')+' 회복 스트레칭 포함':'부위별 정적 스트레칭');
+  }
+  if(excl.length&&g!=='rehab') h+=`<div class="tiny" style="margin-top:8px;color:#ff9a85">🚫 빼는 운동: ${excl.join(', ')}</div>`;
+  if(c.length&&g!=='rehab') h+=`<div class="tiny muted" style="margin-top:4px">세트 중 아프면 ⚠️ 버튼 → 그 운동 중단 · 편한 운동으로 교체</div>`;
+  return h+`</div>`;
+}
+
 /* ═════════ 시작 ═════════ */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D.active)wake(true);});
-go('today');
+go(D.profile.setup||D.sessions.length?'today':'me');
 if(D.active) toast('진행 중인 운동을 이어서 할게요');
 </script>
 </body>
